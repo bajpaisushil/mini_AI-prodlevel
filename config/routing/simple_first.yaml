@@ -1,0 +1,11 @@
+description: The usual advice. Short questions with one clear match go to the small model, everything else to the large one.
+
+rules:
+  - name: short question with a clear match
+    model: qwen3.5:2b-q4_K_M
+    max_words: 14
+    # This number belongs to the embedding model. With embeddinggemma-2, a quarter of the development questions that have
+    # an answer have a weaker best match. Another model needs another number.
+    min_top_score: 0.75
+    max_documents: 3
+    none_of: [and, or, if, why, both, each, all, compare, difference, changed, change, versus, than, instead, also]

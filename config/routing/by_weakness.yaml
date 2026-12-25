@@ -1,0 +1,10 @@
+description: The small model gets every question except the kinds that it is known to answer wrongly.
+
+# Found by reading the wrong answers of the small model to the development questions, and not by guessing which questions
+# look difficult. It miscalculates, and with two versions of a policy it cites the outdated one. For another small model
+# the list would be a different one.
+rules:
+  - name: nothing to calculate and no outdated version
+    model: qwen3.5:2b-q4_K_M
+    max_numbers: 0
+    max_versions: 1
