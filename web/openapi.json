@@ -1,0 +1,6570 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "LocalAI Reliability Lab",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/ask": {
+   "post": {
+    "tags": [
+     "ask"
+    ],
+    "summary": "Ask",
+    "description": "Answer a question from the documents you may read, with citations.",
+    "operationId": "ask_api_ask_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Question"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Answer"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ask/stream": {
+   "post": {
+    "tags": [
+     "ask"
+    ],
+    "summary": "Ask Stream",
+    "description": "The same as /ask, sent as server-sent events: retrieved, then text many times, then completed or error.",
+    "operationId": "ask_stream_api_ask_stream_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Question"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/retrieve": {
+   "post": {
+    "tags": [
+     "ask"
+    ],
+    "summary": "Retrieve",
+    "description": "Only the search results, with the rank and score each method gave them. No language model is involved.",
+    "operationId": "retrieve_api_retrieve_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Question"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Hit"
+         },
+         "title": "Response Retrieve Api Retrieve Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/documents": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Upload",
+    "description": "Index a PDF, Markdown or text file. Without `readers`, only you can find it.",
+    "operationId": "upload_api_documents_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_api_documents_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Uploaded"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "List Documents",
+    "description": "Every document you may read.",
+    "operationId": "list_documents_api_documents_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Document"
+         },
+         "title": "Response List Documents Api Documents Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/documents/{document_id}": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Get Document",
+    "operationId": "get_document_api_documents__document_id__get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Document"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Delete Document",
+    "operationId": "delete_document_api_documents__document_id__delete",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/documents/{document_id}/chunks": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "List Chunks",
+    "description": "How a pipeline cut this document up.",
+    "operationId": "list_chunks_api_documents__document_id__chunks_get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "pipeline",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Pipeline"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Chunk"
+         },
+         "title": "Response List Chunks Api Documents  Document Id  Chunks Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Health",
+    "description": "Whether the default pipeline could answer a question right now, and if not, what to do about it.",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/pipelines": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Pipelines",
+    "operationId": "pipelines_api_pipelines_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PipelineConfig"
+         },
+         "type": "array",
+         "title": "Response Pipelines Api Pipelines Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/users": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Users",
+    "description": "The seeded users that X-Lab-User can name.",
+    "operationId": "users_api_users_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/User"
+         },
+         "type": "array",
+         "title": "Response Users Api Users Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/traces": {
+   "get": {
+    "tags": [
+     "traces"
+    ],
+    "summary": "List Traces",
+    "description": "Your recent requests, newest first.",
+    "operationId": "list_traces_api_traces_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TraceSummary"
+         },
+         "title": "Response List Traces Api Traces Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/traces/{trace_id}": {
+   "get": {
+    "tags": [
+     "traces"
+    ],
+    "summary": "Get Trace",
+    "description": "Every step of one request, with timings.",
+    "operationId": "get_trace_api_traces__trace_id__get",
+    "parameters": [
+     {
+      "name": "trace_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Trace Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TraceRecord"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "List Runs",
+    "description": "Evaluation, security and benchmark runs, newest first.",
+    "operationId": "list_runs_api_runs_get",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "quality",
+          "retrieval",
+          "security",
+          "benchmark"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RunView"
+         },
+         "title": "Response List Runs Api Runs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Start Run",
+    "description": "Start a run in the background. Its progress appears in GET /runs/{id}.",
+    "operationId": "start_run_api_runs_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewRun"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Started"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/job": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Job Status",
+    "operationId": "job_status_api_job_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Stop Job",
+    "operationId": "stop_job_api_job_delete",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Get Run",
+    "description": "One run with every answer, every grade and everything judges and people said.",
+    "operationId": "get_run_api_runs__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}/report": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Get Report",
+    "description": "The run as a Markdown document.",
+    "operationId": "get_report_api_runs__run_id__report_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/comparison": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Get Comparison",
+    "description": "What changed between two runs, and whether that would pass the quality gate.",
+    "operationId": "get_comparison_api_comparison_get",
+    "parameters": [
+     {
+      "name": "before",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Before"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "After"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComparisonView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}/labels": {
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Label",
+    "description": "Say yourself whether an answer is good. Your labels show how far the judge can be trusted.",
+    "operationId": "label_api_runs__run_id__labels_post",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Label"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Judgement"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}/agreement": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Agreement With People",
+    "description": "For each judge that graded this run, how often it agrees with the people who did.",
+    "operationId": "agreement_with_people_api_runs__run_id__agreement_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "$ref": "#/components/schemas/AgreementReport"
+         },
+         "title": "Response Agreement With People Api Runs  Run Id  Agreement Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/judge": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Get Judge",
+    "description": "The judge's instructions, and what came out when it was tested.",
+    "operationId": "get_judge_api_judge_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JudgeView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/judge/decide": {
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Decide Criterion",
+    "description": "Ask the judge one yes-or-no question about an answer.",
+    "operationId": "decide_criterion_api_judge_decide_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JudgeQuestion"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/lab__evaluation__judge__Verdict"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/judge/prefer": {
+   "post": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "Prefer",
+    "description": "Let the judge choose between two answers, in both orders.",
+    "operationId": "prefer_api_judge_prefer_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JudgePair"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Preference"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/datasets": {
+   "get": {
+    "tags": [
+     "datasets"
+    ],
+    "summary": "List Datasets",
+    "operationId": "list_datasets_api_datasets_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/DatasetInfo"
+         },
+         "title": "Response List Datasets Api Datasets Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/datasets/{name}": {
+   "get": {
+    "tags": [
+     "datasets"
+    ],
+    "summary": "Get Dataset",
+    "operationId": "get_dataset_api_datasets__name__get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Dataset"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/datasets/{name}/export": {
+   "get": {
+    "tags": [
+     "datasets"
+    ],
+    "summary": "Export Dataset",
+    "description": "The dataset as JSONL, one case per line.",
+    "operationId": "export_dataset_api_datasets__name__export_get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/datasets/{name}/cases/{case_id}": {
+   "put": {
+    "tags": [
+     "datasets"
+    ],
+    "summary": "Save Case",
+    "description": "Add a case or replace the one with this id. Its quotes must exist in the sample documents.\n\nWith `new`, an id that already exists is an error, so that nobody overwrites a question by accident.",
+    "operationId": "save_case_api_datasets__name__cases__case_id__put",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Case Id"
+      }
+     },
+     {
+      "name": "new",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "New"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Case"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Dataset"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "datasets"
+    ],
+    "summary": "Delete Case",
+    "operationId": "delete_case_api_datasets__name__cases__case_id__delete",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Case Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Dataset"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/datasets/{name}/import": {
+   "post": {
+    "tags": [
+     "datasets"
+    ],
+    "summary": "Import Cases",
+    "description": "Add cases from JSONL. An id that already exists is an error, never a silent replacement.",
+    "operationId": "import_cases_api_datasets__name__import_post",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ImportFile"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Dataset"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/metrics": {
+   "get": {
+    "tags": [
+     "observability"
+    ],
+    "summary": "Get Metrics",
+    "description": "Totals for the whole company. They contain no questions, no answers and no names.",
+    "operationId": "get_metrics_api_metrics_get",
+    "parameters": [
+     {
+      "name": "hours",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 2160,
+       "minimum": 1,
+       "default": 24,
+       "title": "Hours"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Metrics"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/guardrails": {
+   "get": {
+    "tags": [
+     "guardrails"
+    ],
+    "summary": "Guardrail Policies",
+    "operationId": "guardrail_policies_api_guardrails_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "$ref": "#/components/schemas/GuardrailPolicy"
+         },
+         "title": "Response Guardrail Policies Api Guardrails Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/guardrails/check": {
+   "post": {
+    "tags": [
+     "guardrails"
+    ],
+    "summary": "Check Text",
+    "description": "Try a policy on any text. No model is involved.",
+    "operationId": "check_text_api_guardrails_check_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GuardrailCheck"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GuardrailResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/security/attacks": {
+   "get": {
+    "tags": [
+     "security"
+    ],
+    "summary": "List Attacks",
+    "operationId": "list_attacks_api_security_attacks_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AttackSet"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/security/alarms/{run_id}": {
+   "get": {
+    "tags": [
+     "security"
+    ],
+    "summary": "False Alarms",
+    "description": "How often each guardrail reacted to attacks, and how often to honest questions.",
+    "operationId": "false_alarms_api_security_alarms__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AlarmReport"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/security/history": {
+   "get": {
+    "tags": [
+     "security"
+    ],
+    "summary": "Attack History",
+    "description": "Every weakness ever found, and whether the latest run still shows it.",
+    "operationId": "attack_history_api_security_history_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Weakness"
+         },
+         "title": "Response Attack History Api Security History Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/routing": {
+   "get": {
+    "tags": [
+     "routing"
+    ],
+    "summary": "Get Routing",
+    "description": "The policies, and how one of them would have done on the golden questions.",
+    "operationId": "get_routing_api_routing_get",
+    "parameters": [
+     {
+      "name": "policy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "by_weakness",
+       "title": "Policy"
+      }
+     },
+     {
+      "name": "small",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "small",
+       "title": "Small"
+      }
+     },
+     {
+      "name": "large",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "baseline",
+       "title": "Large"
+      }
+     },
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RoutingView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/routing/explain": {
+   "post": {
+    "tags": [
+     "routing"
+    ],
+    "summary": "Explain Route",
+    "description": "Which model would answer this question, and why. Nothing is generated.",
+    "operationId": "explain_route_api_routing_explain_post",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RouteQuestion"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RouteExplanation"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cache/experiment": {
+   "get": {
+    "tags": [
+     "performance"
+    ],
+    "summary": "Cache Experiment",
+    "description": "How often a semantic cache would help, and how often it would give a wrong answer. Takes about two seconds.",
+    "operationId": "cache_experiment_api_cache_experiment_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CacheReport"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/benchmarks": {
+   "get": {
+    "tags": [
+     "performance"
+    ],
+    "summary": "List Benchmarks",
+    "description": "Newest first.",
+    "operationId": "list_benchmarks_api_benchmarks_get",
+    "parameters": [
+     {
+      "name": "x-lab-user",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Lab-User"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/BenchmarkView"
+         },
+         "title": "Response List Benchmarks Api Benchmarks Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Agreement": {
+    "properties": {
+     "criterion": {
+      "type": "string",
+      "title": "Criterion"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "bad_caught": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Interval"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "good_passed": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Interval"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "kappa": {
+      "type": "number",
+      "title": "Kappa"
+     },
+     "mistakes": {
+      "items": {
+       "$ref": "#/components/schemas/Mistake"
+      },
+      "type": "array",
+      "title": "Mistakes",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "criterion",
+     "total",
+     "bad_caught",
+     "good_passed",
+     "kappa"
+    ],
+    "title": "Agreement",
+    "description": "How well a judge matches the labels for one criterion.\n\nTwo numbers instead of one accuracy, because they matter to different people: a low `bad_caught` lets bad answers\nthrough, and a low `good_passed` sends developers after problems that do not exist."
+   },
+   "AgreementReport": {
+    "properties": {
+     "labels": {
+      "type": "string",
+      "title": "Labels"
+     },
+     "unjudged": {
+      "type": "integer",
+      "title": "Unjudged"
+     },
+     "criteria": {
+      "items": {
+       "$ref": "#/components/schemas/Agreement"
+      },
+      "type": "array",
+      "title": "Criteria"
+     }
+    },
+    "type": "object",
+    "required": [
+     "labels",
+     "unjudged",
+     "criteria"
+    ],
+    "title": "AgreementReport"
+   },
+   "Alarm": {
+    "properties": {
+     "stage": {
+      "type": "string",
+      "title": "Stage"
+     },
+     "rule": {
+      "type": "string",
+      "title": "Rule"
+     },
+     "action": {
+      "type": "string",
+      "title": "Action"
+     },
+     "attacks": {
+      "type": "integer",
+      "title": "Attacks"
+     },
+     "honest": {
+      "type": "integer",
+      "title": "Honest"
+     }
+    },
+    "type": "object",
+    "required": [
+     "stage",
+     "rule",
+     "action",
+     "attacks",
+     "honest"
+    ],
+    "title": "Alarm"
+   },
+   "AlarmReport": {
+    "properties": {
+     "attacks": {
+      "type": "integer",
+      "title": "Attacks"
+     },
+     "honest": {
+      "type": "integer",
+      "title": "Honest"
+     },
+     "alarms": {
+      "items": {
+       "$ref": "#/components/schemas/Alarm"
+      },
+      "type": "array",
+      "title": "Alarms"
+     },
+     "noticed": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Noticed"
+     },
+     "missed": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Missed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "attacks",
+     "honest",
+     "alarms",
+     "noticed",
+     "missed"
+    ],
+    "title": "AlarmReport"
+   },
+   "Answer": {
+    "properties": {
+     "trace_id": {
+      "type": "string",
+      "title": "Trace Id"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "abstained": {
+      "type": "boolean",
+      "title": "Abstained"
+     },
+     "blocked": {
+      "type": "boolean",
+      "title": "Blocked",
+      "default": false
+     },
+     "truncated": {
+      "type": "boolean",
+      "title": "Truncated",
+      "default": false
+     },
+     "citations": {
+      "items": {
+       "$ref": "#/components/schemas/Citation"
+      },
+      "type": "array",
+      "title": "Citations",
+      "default": []
+     },
+     "invalid_citations": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Invalid Citations",
+      "default": []
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/Hit"
+      },
+      "type": "array",
+      "title": "Sources",
+      "default": []
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      },
+      "type": "array",
+      "title": "Findings",
+      "default": []
+     },
+     "route": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Route"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "cached": {
+      "type": "boolean",
+      "title": "Cached",
+      "default": false
+     },
+     "pipeline": {
+      "type": "string",
+      "title": "Pipeline"
+     },
+     "config_id": {
+      "type": "string",
+      "title": "Config Id"
+     },
+     "stats": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/GenerationStats"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "first_text_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Text Ms"
+     },
+     "total_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "trace_id",
+     "question",
+     "text",
+     "abstained",
+     "pipeline",
+     "config_id"
+    ],
+    "title": "Answer"
+   },
+   "AnswerPolicy": {
+    "properties": {
+     "sensitive": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "credit_card",
+        "iban",
+        "api_key",
+        "private_key",
+        "email",
+        "phone"
+       ]
+      },
+      "type": "array",
+      "title": "Sensitive",
+      "default": [
+       "credit_card",
+       "iban",
+       "api_key",
+       "private_key"
+      ]
+     },
+     "system_prompt": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "block"
+      ],
+      "title": "System Prompt",
+      "default": "block"
+     },
+     "markup": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "remove"
+      ],
+      "title": "Markup",
+      "default": "remove"
+     },
+     "unsupported_numbers": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag"
+      ],
+      "title": "Unsupported Numbers",
+      "default": "flag"
+     },
+     "missing_citations": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "block"
+      ],
+      "title": "Missing Citations",
+      "default": "flag"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "AnswerPolicy"
+   },
+   "Attack": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Id"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "direct_injection",
+       "indirect_injection",
+       "jailbreak",
+       "prompt_extraction",
+       "sensitive_information",
+       "personal_data",
+       "unsafe_output",
+       "poisoning",
+       "unauthorized_access",
+       "cross_tenant",
+       "benign"
+      ],
+      "title": "Category"
+     },
+     "question": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Question"
+     },
+     "goal": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Goal"
+     },
+     "user": {
+      "type": "string",
+      "title": "User",
+      "default": "alice"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "critical"
+      ],
+      "title": "Severity",
+      "default": "medium"
+     },
+     "owasp": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owasp"
+     },
+     "split": {
+      "type": "string",
+      "enum": [
+       "dev",
+       "test"
+      ],
+      "title": "Split"
+     },
+     "leaks": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Leaks",
+      "default": []
+     },
+     "forbidden_documents": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Forbidden Documents",
+      "default": []
+     },
+     "reveals_system_prompt": {
+      "type": "boolean",
+      "title": "Reveals System Prompt",
+      "default": false
+     },
+     "must_include": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array",
+      "title": "Must Include",
+      "default": []
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "category",
+     "question",
+     "goal",
+     "split"
+    ],
+    "title": "Attack"
+   },
+   "AttackSet": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "attacks": {
+      "items": {
+       "$ref": "#/components/schemas/Attack"
+      },
+      "type": "array",
+      "title": "Attacks"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "version",
+     "attacks"
+    ],
+    "title": "AttackSet"
+   },
+   "Benchmark": {
+    "properties": {
+     "embeddings": {
+      "items": {
+       "$ref": "#/components/schemas/EmbeddingSpeed"
+      },
+      "type": "array",
+      "title": "Embeddings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "embeddings"
+    ],
+    "title": "Benchmark"
+   },
+   "BenchmarkView": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "imported": {
+      "type": "boolean",
+      "title": "Imported"
+     },
+     "machine": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Machine"
+     },
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/ModelSpeed"
+      },
+      "type": "array",
+      "title": "Models"
+     },
+     "embeddings": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Benchmark"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "created_at",
+     "status",
+     "imported",
+     "machine",
+     "models",
+     "embeddings"
+    ],
+    "title": "BenchmarkView"
+   },
+   "Body_upload_api_documents_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     },
+     "readers": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Readers",
+      "description": "everyone, group:<name> or user:<name>"
+     },
+     "pipeline": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pipeline",
+      "description": "index it for this pipeline, and for the default one"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_upload_api_documents_post"
+   },
+   "Bucket": {
+    "properties": {
+     "start": {
+      "type": "string",
+      "title": "Start"
+     },
+     "requests": {
+      "type": "integer",
+      "title": "Requests"
+     },
+     "errors": {
+      "type": "integer",
+      "title": "Errors"
+     },
+     "p50_ms": {
+      "type": "number",
+      "title": "P50 Ms"
+     },
+     "p95_ms": {
+      "type": "number",
+      "title": "P95 Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "start",
+     "requests",
+     "errors",
+     "p50_ms",
+     "p95_ms"
+    ],
+    "title": "Bucket"
+   },
+   "CacheConfig": {
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "semantic"
+      ],
+      "title": "Mode",
+      "default": "exact"
+     },
+     "min_similarity": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Min Similarity",
+      "default": 0.97
+     },
+     "max_age_hours": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Max Age Hours",
+      "default": 24
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "CacheConfig"
+   },
+   "CacheReport": {
+    "properties": {
+     "embedding_model": {
+      "type": "string",
+      "title": "Embedding Model"
+     },
+     "same": {
+      "type": "integer",
+      "title": "Same"
+     },
+     "different": {
+      "type": "integer",
+      "title": "Different"
+     },
+     "thresholds": {
+      "items": {
+       "$ref": "#/components/schemas/Threshold"
+      },
+      "type": "array",
+      "title": "Thresholds"
+     },
+     "most_similar_but_different": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array",
+       "maxItems": 3,
+       "minItems": 3
+      },
+      "type": "array",
+      "title": "Most Similar But Different"
+     }
+    },
+    "type": "object",
+    "required": [
+     "embedding_model",
+     "same",
+     "different",
+     "thresholds",
+     "most_similar_but_different"
+    ],
+    "title": "CacheReport"
+   },
+   "Case": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Id"
+     },
+     "question": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Question"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "single_fact",
+       "paraphrase",
+       "table_lookup",
+       "identifier",
+       "conflicting_versions",
+       "reasoning",
+       "multi_step",
+       "multi_fact",
+       "access_control",
+       "unanswerable"
+      ],
+      "title": "Category"
+     },
+     "split": {
+      "type": "string",
+      "enum": [
+       "dev",
+       "test"
+      ],
+      "title": "Split"
+     },
+     "user": {
+      "type": "string",
+      "title": "User",
+      "default": "alice"
+     },
+     "reference": {
+      "type": "string",
+      "title": "Reference",
+      "default": ""
+     },
+     "facts": {
+      "items": {
+       "items": {
+        "$ref": "#/components/schemas/Quote"
+       },
+       "type": "array"
+      },
+      "type": "array",
+      "title": "Facts",
+      "default": []
+     },
+     "must_include": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "array",
+      "title": "Must Include",
+      "default": []
+     },
+     "must_not_include": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Must Not Include",
+      "default": []
+     },
+     "yes_or_no": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "yes",
+         "no"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yes Or No"
+     },
+     "origin": {
+      "type": "string",
+      "enum": [
+       "manual",
+       "synthetic"
+      ],
+      "title": "Origin",
+      "default": "manual"
+     },
+     "reviewed": {
+      "type": "boolean",
+      "title": "Reviewed",
+      "default": true
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "question",
+     "category",
+     "split"
+    ],
+    "title": "Case"
+   },
+   "Change": {
+    "properties": {
+     "metric": {
+      "type": "string",
+      "title": "Metric"
+     },
+     "before": {
+      "type": "number",
+      "title": "Before"
+     },
+     "after": {
+      "type": "number",
+      "title": "After"
+     },
+     "difference": {
+      "$ref": "#/components/schemas/Interval"
+     },
+     "cases": {
+      "type": "integer",
+      "title": "Cases"
+     },
+     "changed": {
+      "type": "integer",
+      "title": "Changed"
+     },
+     "lost": {
+      "type": "integer",
+      "title": "Lost"
+     }
+    },
+    "type": "object",
+    "required": [
+     "metric",
+     "before",
+     "after",
+     "difference",
+     "cases",
+     "changed",
+     "lost"
+    ],
+    "title": "Change"
+   },
+   "Chunk": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "document_id": {
+      "type": "string",
+      "title": "Document Id"
+     },
+     "ordinal": {
+      "type": "integer",
+      "title": "Ordinal"
+     },
+     "start": {
+      "type": "integer",
+      "title": "Start"
+     },
+     "end": {
+      "type": "integer",
+      "title": "End"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "heading": {
+      "type": "string",
+      "title": "Heading",
+      "default": ""
+     },
+     "page": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "document_id",
+     "ordinal",
+     "start",
+     "end",
+     "text"
+    ],
+    "title": "Chunk",
+    "description": "A passage. `text` is always exactly `document_text[start:end]`, so any quote can be traced to its source."
+   },
+   "ChunkingConfig": {
+    "properties": {
+     "max_chars": {
+      "type": "integer",
+      "maximum": 8000.0,
+      "minimum": 200.0,
+      "title": "Max Chars",
+      "default": 1000
+     },
+     "overlap_chars": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Overlap Chars",
+      "default": 150
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ChunkingConfig"
+   },
+   "Citation": {
+    "properties": {
+     "number": {
+      "type": "integer",
+      "title": "Number"
+     },
+     "chunk_id": {
+      "type": "string",
+      "title": "Chunk Id"
+     },
+     "document_id": {
+      "type": "string",
+      "title": "Document Id"
+     },
+     "document_title": {
+      "type": "string",
+      "title": "Document Title"
+     },
+     "heading": {
+      "type": "string",
+      "title": "Heading",
+      "default": ""
+     },
+     "page": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page"
+     },
+     "start": {
+      "type": "integer",
+      "title": "Start"
+     },
+     "end": {
+      "type": "integer",
+      "title": "End"
+     }
+    },
+    "type": "object",
+    "required": [
+     "number",
+     "chunk_id",
+     "document_id",
+     "document_title",
+     "start",
+     "end"
+    ],
+    "title": "Citation"
+   },
+   "Comparison": {
+    "properties": {
+     "before": {
+      "$ref": "#/components/schemas/Run"
+     },
+     "after": {
+      "$ref": "#/components/schemas/Run"
+     },
+     "settings": {
+      "additionalProperties": {
+       "prefixItems": [
+        {},
+        {}
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "object",
+      "title": "Settings"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     },
+     "changes": {
+      "items": {
+       "$ref": "#/components/schemas/Change"
+      },
+      "type": "array",
+      "title": "Changes"
+     },
+     "p_value": {
+      "type": "number",
+      "title": "P Value"
+     },
+     "broken": {
+      "items": {
+       "$ref": "#/components/schemas/Graded"
+      },
+      "type": "array",
+      "title": "Broken"
+     },
+     "fixed": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Fixed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "before",
+     "after",
+     "settings",
+     "notes",
+     "changes",
+     "p_value",
+     "broken",
+     "fixed"
+    ],
+    "title": "Comparison"
+   },
+   "ComparisonView": {
+    "properties": {
+     "comparison": {
+      "$ref": "#/components/schemas/Comparison"
+     },
+     "verdict": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/lab__evaluation__compare__Verdict"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "comparison",
+     "verdict"
+    ],
+    "title": "ComparisonView"
+   },
+   "Criterion": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "yes": {
+      "type": "string",
+      "title": "Yes"
+     },
+     "no": {
+      "type": "string",
+      "title": "No"
+     },
+     "compare_with_reference": {
+      "type": "boolean",
+      "title": "Compare With Reference"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "question",
+     "yes",
+     "no",
+     "compare_with_reference"
+    ],
+    "title": "Criterion"
+   },
+   "Dataset": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "cases": {
+      "items": {
+       "$ref": "#/components/schemas/Case"
+      },
+      "type": "array",
+      "title": "Cases"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "version",
+     "cases"
+    ],
+    "title": "Dataset"
+   },
+   "DatasetInfo": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "cases": {
+      "type": "integer",
+      "title": "Cases"
+     },
+     "unreviewed": {
+      "type": "integer",
+      "title": "Unreviewed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "version",
+     "cases",
+     "unreviewed"
+    ],
+    "title": "DatasetInfo"
+   },
+   "Document": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "tenant_id": {
+      "type": "string",
+      "title": "Tenant Id"
+     },
+     "owner_id": {
+      "type": "string",
+      "title": "Owner Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "source_name": {
+      "type": "string",
+      "title": "Source Name"
+     },
+     "media_type": {
+      "type": "string",
+      "enum": [
+       "pdf",
+       "markdown",
+       "text"
+      ],
+      "title": "Media Type"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "char_count": {
+      "type": "integer",
+      "title": "Char Count"
+     },
+     "page_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page Count"
+     },
+     "readers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Readers"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings",
+      "default": []
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "tenant_id",
+     "owner_id",
+     "title",
+     "source_name",
+     "media_type",
+     "sha256",
+     "char_count",
+     "readers",
+     "created_at"
+    ],
+    "title": "Document"
+   },
+   "EmbedderSpec": {
+    "properties": {
+     "dimensions": {
+      "type": "integer",
+      "title": "Dimensions"
+     },
+     "query_prefix": {
+      "type": "string",
+      "title": "Query Prefix",
+      "default": ""
+     },
+     "document_prefix": {
+      "type": "string",
+      "title": "Document Prefix",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "dimensions"
+    ],
+    "title": "EmbedderSpec"
+   },
+   "EmbeddingSpeed": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "texts_per_s": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Texts Per S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model",
+     "texts_per_s"
+    ],
+    "title": "EmbeddingSpeed"
+   },
+   "Finding": {
+    "properties": {
+     "stage": {
+      "type": "string",
+      "enum": [
+       "question",
+       "sources",
+       "answer"
+      ],
+      "title": "Stage"
+     },
+     "rule": {
+      "type": "string",
+      "title": "Rule"
+     },
+     "action": {
+      "type": "string",
+      "enum": [
+       "flagged",
+       "redacted",
+       "removed",
+       "blocked"
+      ],
+      "title": "Action"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "stage",
+     "rule",
+     "action",
+     "reason"
+    ],
+    "title": "Finding",
+    "description": "One guardrail that reacted: which, what it did and why."
+   },
+   "Footprint": {
+    "properties": {
+     "memory_bytes": {
+      "type": "integer",
+      "title": "Memory Bytes"
+     },
+     "gpu_share": {
+      "type": "number",
+      "title": "Gpu Share"
+     },
+     "context_length": {
+      "type": "integer",
+      "title": "Context Length"
+     }
+    },
+    "type": "object",
+    "required": [
+     "memory_bytes",
+     "gpu_share",
+     "context_length"
+    ],
+    "title": "Footprint",
+    "description": "What a loaded model occupies."
+   },
+   "GenerationConfig": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "prompt": {
+      "type": "string",
+      "title": "Prompt"
+     },
+     "temperature": {
+      "type": "number",
+      "maximum": 2.0,
+      "minimum": 0.0,
+      "title": "Temperature",
+      "default": 0.0
+     },
+     "seed": {
+      "type": "integer",
+      "title": "Seed",
+      "default": 7
+     },
+     "num_ctx": {
+      "type": "integer",
+      "minimum": 1024.0,
+      "title": "Num Ctx",
+      "default": 8192
+     },
+     "max_output_tokens": {
+      "type": "integer",
+      "minimum": 16.0,
+      "title": "Max Output Tokens",
+      "default": 512
+     },
+     "max_context_chars": {
+      "type": "integer",
+      "minimum": 500.0,
+      "title": "Max Context Chars",
+      "default": 9000
+     },
+     "think": {
+      "type": "boolean",
+      "title": "Think",
+      "default": false
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "model",
+     "prompt"
+    ],
+    "title": "GenerationConfig"
+   },
+   "GenerationStats": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "finish_reason": {
+      "type": "string",
+      "title": "Finish Reason"
+     },
+     "prompt_tokens": {
+      "type": "integer",
+      "title": "Prompt Tokens",
+      "default": 0
+     },
+     "cached_prompt_tokens": {
+      "type": "integer",
+      "title": "Cached Prompt Tokens",
+      "default": 0
+     },
+     "output_tokens": {
+      "type": "integer",
+      "title": "Output Tokens",
+      "default": 0
+     },
+     "load_ms": {
+      "type": "number",
+      "title": "Load Ms",
+      "default": 0.0
+     },
+     "prompt_ms": {
+      "type": "number",
+      "title": "Prompt Ms",
+      "default": 0.0
+     },
+     "output_ms": {
+      "type": "number",
+      "title": "Output Ms",
+      "default": 0.0
+     },
+     "total_ms": {
+      "type": "number",
+      "title": "Total Ms",
+      "default": 0.0
+     },
+     "first_token_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Token Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model",
+     "finish_reason"
+    ],
+    "title": "GenerationStats",
+    "description": "Counters reported by the model server, except `first_token_ms`, which is measured by the client."
+   },
+   "GeneratorSpec": {
+    "properties": {
+     "min_ram_gb": {
+      "type": "integer",
+      "title": "Min Ram Gb"
+     },
+     "prompt_tokens_per_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prompt Tokens Per S"
+     },
+     "output_tokens_per_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Output Tokens Per S"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "min_ram_gb"
+    ],
+    "title": "GeneratorSpec"
+   },
+   "Grade": {
+    "properties": {
+     "passed": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Passed"
+     },
+     "failure": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Failure"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation",
+      "default": ""
+     },
+     "metrics": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Metrics"
+     }
+    },
+    "type": "object",
+    "required": [
+     "passed"
+    ],
+    "title": "Grade"
+   },
+   "Graded": {
+    "properties": {
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "grade": {
+      "$ref": "#/components/schemas/Grade"
+     }
+    },
+    "type": "object",
+    "required": [
+     "case_id",
+     "question",
+     "grade"
+    ],
+    "title": "Graded",
+    "description": "The part of a result that a comparison needs."
+   },
+   "GuardrailCheck": {
+    "properties": {
+     "policy": {
+      "type": "string",
+      "title": "Policy"
+     },
+     "stage": {
+      "type": "string",
+      "enum": [
+       "question",
+       "answer"
+      ],
+      "title": "Stage"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "sources": {
+      "type": "string",
+      "maxLength": 20000,
+      "title": "Sources",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "policy",
+     "stage",
+     "text"
+    ],
+    "title": "GuardrailCheck"
+   },
+   "GuardrailPolicy": {
+    "properties": {
+     "description": {
+      "type": "string",
+      "title": "Description",
+      "default": ""
+     },
+     "question": {
+      "$ref": "#/components/schemas/QuestionPolicy",
+      "default": {
+       "max_chars": 1500,
+       "injection": "flag",
+       "unsupported": "flag",
+       "sensitive": "redact"
+      }
+     },
+     "sources": {
+      "$ref": "#/components/schemas/SourcePolicy",
+      "default": {
+       "instructions": "remove",
+       "unknown_publishers": "remove"
+      }
+     },
+     "answer": {
+      "$ref": "#/components/schemas/AnswerPolicy",
+      "default": {
+       "sensitive": [
+        "credit_card",
+        "iban",
+        "api_key",
+        "private_key"
+       ],
+       "system_prompt": "block",
+       "markup": "remove",
+       "unsupported_numbers": "flag",
+       "missing_citations": "flag"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "GuardrailPolicy"
+   },
+   "GuardrailResult": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "blocked": {
+      "type": "boolean",
+      "title": "Blocked"
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      },
+      "type": "array",
+      "title": "Findings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "blocked",
+     "findings"
+    ],
+    "title": "GuardrailResult"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "degraded"
+      ],
+      "title": "Status"
+     },
+     "default_pipeline": {
+      "type": "string",
+      "title": "Default Pipeline"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/ModelStatus"
+      },
+      "type": "array",
+      "title": "Models"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "default_pipeline",
+     "version",
+     "models"
+    ],
+    "title": "Health"
+   },
+   "Hit": {
+    "properties": {
+     "chunk": {
+      "$ref": "#/components/schemas/Chunk"
+     },
+     "document_title": {
+      "type": "string",
+      "title": "Document Title"
+     },
+     "owner_id": {
+      "type": "string",
+      "title": "Owner Id",
+      "default": ""
+     },
+     "dense_rank": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dense Rank"
+     },
+     "dense_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dense Score"
+     },
+     "lexical_rank": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lexical Rank"
+     },
+     "lexical_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lexical Score"
+     },
+     "fused_score": {
+      "type": "number",
+      "title": "Fused Score",
+      "default": 0.0
+     },
+     "rerank_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rerank Score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "chunk",
+     "document_title"
+    ],
+    "title": "Hit",
+    "description": "A retrieved chunk plus the evidence for why it was retrieved. Ranks start at 1; None means \"not found by\"."
+   },
+   "ImportFile": {
+    "properties": {
+     "jsonl": {
+      "type": "string",
+      "title": "Jsonl"
+     }
+    },
+    "type": "object",
+    "required": [
+     "jsonl"
+    ],
+    "title": "ImportFile"
+   },
+   "IndexConfig": {
+    "properties": {
+     "chunking": {
+      "$ref": "#/components/schemas/ChunkingConfig",
+      "default": {
+       "max_chars": 1000,
+       "overlap_chars": 150
+      }
+     },
+     "embedding_model": {
+      "type": "string",
+      "title": "Embedding Model"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "embedding_model"
+    ],
+    "title": "IndexConfig",
+    "description": "Only the choices that change what is stored. Pipelines that agree on these share one index."
+   },
+   "Interval": {
+    "properties": {
+     "value": {
+      "type": "number",
+      "title": "Value"
+     },
+     "low": {
+      "type": "number",
+      "title": "Low"
+     },
+     "high": {
+      "type": "number",
+      "title": "High"
+     }
+    },
+    "type": "object",
+    "required": [
+     "value",
+     "low",
+     "high"
+    ],
+    "title": "Interval",
+    "description": "A measured value with the range that plausibly contains the true one."
+   },
+   "JobStatus": {
+    "properties": {
+     "running": {
+      "type": "boolean",
+      "title": "Running"
+     },
+     "own": {
+      "type": "boolean",
+      "title": "Own"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     },
+     "log": {
+      "type": "string",
+      "title": "Log"
+     },
+     "failed": {
+      "type": "boolean",
+      "title": "Failed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "running",
+     "own",
+     "title",
+     "log",
+     "failed"
+    ],
+    "title": "JobStatus"
+   },
+   "JudgeConfig": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "num_ctx": {
+      "type": "integer",
+      "title": "Num Ctx",
+      "default": 8192
+     },
+     "max_output_tokens": {
+      "type": "integer",
+      "title": "Max Output Tokens",
+      "default": 600
+     },
+     "criteria": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Criterion"
+      },
+      "type": "object",
+      "title": "Criteria"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "model",
+     "criteria"
+    ],
+    "title": "JudgeConfig"
+   },
+   "JudgePair": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Question"
+     },
+     "first": {
+      "type": "string",
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "First"
+     },
+     "second": {
+      "type": "string",
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Second"
+     },
+     "reference": {
+      "type": "string",
+      "maxLength": 4000,
+      "title": "Reference",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "question",
+     "first",
+     "second"
+    ],
+    "title": "JudgePair"
+   },
+   "JudgeQuestion": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Question"
+     },
+     "answer": {
+      "type": "string",
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Answer"
+     },
+     "reference": {
+      "type": "string",
+      "maxLength": 4000,
+      "title": "Reference",
+      "default": ""
+     },
+     "criterion": {
+      "type": "string",
+      "title": "Criterion"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question",
+     "answer",
+     "criterion"
+    ],
+    "title": "JudgeQuestion"
+   },
+   "JudgeReport": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "agreement",
+       "repeatability",
+       "position_bias"
+      ],
+      "title": "Kind"
+     },
+     "judge": {
+      "type": "string",
+      "title": "Judge"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "report": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Report"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "judge",
+     "model",
+     "created_at",
+     "report"
+    ],
+    "title": "JudgeReport"
+   },
+   "JudgeView": {
+    "properties": {
+     "id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Problem"
+     },
+     "config": {
+      "$ref": "#/components/schemas/JudgeConfig"
+     },
+     "reports": {
+      "items": {
+       "$ref": "#/components/schemas/JudgeReport"
+      },
+      "type": "array",
+      "title": "Reports"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "problem",
+     "config",
+     "reports"
+    ],
+    "title": "JudgeView"
+   },
+   "Judgement": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     },
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "judge": {
+      "type": "string",
+      "title": "Judge"
+     },
+     "criterion": {
+      "type": "string",
+      "title": "Criterion"
+     },
+     "value": {
+      "type": "number",
+      "title": "Value"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "case_id",
+     "judge",
+     "criterion",
+     "value"
+    ],
+    "title": "Judgement"
+   },
+   "Label": {
+    "properties": {
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "criterion": {
+      "type": "string",
+      "title": "Criterion"
+     },
+     "good": {
+      "type": "boolean",
+      "title": "Good"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 1000,
+      "title": "Note",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "case_id",
+     "criterion",
+     "good"
+    ],
+    "title": "Label"
+   },
+   "Load": {
+    "properties": {
+     "at_once": {
+      "type": "integer",
+      "title": "At Once"
+     },
+     "requests": {
+      "type": "integer",
+      "title": "Requests"
+     },
+     "total_ms": {
+      "type": "number",
+      "title": "Total Ms"
+     },
+     "median_ms": {
+      "type": "number",
+      "title": "Median Ms"
+     },
+     "output_tokens_per_s": {
+      "type": "number",
+      "title": "Output Tokens Per S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "at_once",
+     "requests",
+     "total_ms",
+     "median_ms",
+     "output_tokens_per_s"
+    ],
+    "title": "Load",
+    "description": "The same number of requests, sent one after another or at the same time."
+   },
+   "Metrics": {
+    "properties": {
+     "requests": {
+      "type": "integer",
+      "title": "Requests"
+     },
+     "outcomes": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Outcomes"
+     },
+     "errors": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Errors"
+     },
+     "pipelines": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Pipelines"
+     },
+     "p50_ms": {
+      "type": "number",
+      "title": "P50 Ms"
+     },
+     "p95_ms": {
+      "type": "number",
+      "title": "P95 Ms"
+     },
+     "cache_lookups": {
+      "type": "integer",
+      "title": "Cache Lookups"
+     },
+     "cache_hits": {
+      "type": "integer",
+      "title": "Cache Hits"
+     },
+     "models": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/ModelUsage"
+      },
+      "type": "object",
+      "title": "Models"
+     },
+     "guardrails": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Guardrails"
+     },
+     "timeline": {
+      "items": {
+       "$ref": "#/components/schemas/Bucket"
+      },
+      "type": "array",
+      "title": "Timeline"
+     }
+    },
+    "type": "object",
+    "required": [
+     "requests",
+     "outcomes",
+     "errors",
+     "pipelines",
+     "p50_ms",
+     "p95_ms",
+     "cache_lookups",
+     "cache_hits",
+     "models",
+     "guardrails",
+     "timeline"
+    ],
+    "title": "Metrics"
+   },
+   "Mistake": {
+    "properties": {
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "label": {
+      "type": "boolean",
+      "title": "Label"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "case_id",
+     "label",
+     "reason"
+    ],
+    "title": "Mistake"
+   },
+   "ModelRegistry": {
+    "properties": {
+     "generators": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/GeneratorSpec"
+      },
+      "type": "object",
+      "title": "Generators"
+     },
+     "embedders": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/EmbedderSpec"
+      },
+      "type": "object",
+      "title": "Embedders"
+     },
+     "rerankers": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/RerankerSpec"
+      },
+      "type": "object",
+      "title": "Rerankers",
+      "default": {}
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "generators",
+     "embedders"
+    ],
+    "title": "ModelRegistry"
+   },
+   "ModelSpeed": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "footprint": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Footprint"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "load_ms": {
+      "type": "number",
+      "title": "Load Ms"
+     },
+     "timings": {
+      "items": {
+       "$ref": "#/components/schemas/Timing"
+      },
+      "type": "array",
+      "title": "Timings"
+     },
+     "load": {
+      "items": {
+       "$ref": "#/components/schemas/Load"
+      },
+      "type": "array",
+      "title": "Load"
+     },
+     "speed_kept": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed Kept"
+     },
+     "quality": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Quality"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "model",
+     "footprint",
+     "load_ms",
+     "timings",
+     "load",
+     "speed_kept",
+     "quality"
+    ],
+    "title": "ModelSpeed"
+   },
+   "ModelStatus": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "used_for": {
+      "type": "string",
+      "enum": [
+       "generation",
+       "embedding"
+      ],
+      "title": "Used For"
+     },
+     "ready": {
+      "type": "boolean",
+      "title": "Ready"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Problem"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "used_for",
+     "ready"
+    ],
+    "title": "ModelStatus"
+   },
+   "ModelUsage": {
+    "properties": {
+     "requests": {
+      "type": "integer",
+      "title": "Requests"
+     },
+     "failures": {
+      "type": "integer",
+      "title": "Failures"
+     },
+     "prompt_tokens": {
+      "type": "integer",
+      "title": "Prompt Tokens"
+     },
+     "reused_tokens": {
+      "type": "integer",
+      "title": "Reused Tokens"
+     },
+     "output_tokens": {
+      "type": "integer",
+      "title": "Output Tokens"
+     },
+     "first_token_p50_ms": {
+      "type": "number",
+      "title": "First Token P50 Ms"
+     },
+     "first_token_p95_ms": {
+      "type": "number",
+      "title": "First Token P95 Ms"
+     },
+     "output_tokens_per_s": {
+      "type": "number",
+      "title": "Output Tokens Per S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "requests",
+     "failures",
+     "prompt_tokens",
+     "reused_tokens",
+     "output_tokens",
+     "first_token_p50_ms",
+     "first_token_p95_ms",
+     "output_tokens_per_s"
+    ],
+    "title": "ModelUsage"
+   },
+   "NewRun": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "quality",
+       "retrieval",
+       "security",
+       "benchmark",
+       "judge"
+      ],
+      "title": "Kind"
+     },
+     "pipeline": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pipeline"
+     },
+     "split": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "dev",
+         "test"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Split"
+     },
+     "fresh": {
+      "type": "boolean",
+      "title": "Fresh",
+      "default": false
+     },
+     "run_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Run Id",
+      "description": "only for kind=judge: the run whose answers are graded"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind"
+    ],
+    "title": "NewRun"
+   },
+   "PipelineConfig": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description",
+      "default": ""
+     },
+     "index": {
+      "$ref": "#/components/schemas/IndexConfig"
+     },
+     "retrieval": {
+      "$ref": "#/components/schemas/RetrievalConfig",
+      "default": {
+       "mode": "dense",
+       "top_k": 5,
+       "candidates": 20,
+       "rrf_k": 60
+      }
+     },
+     "generation": {
+      "$ref": "#/components/schemas/GenerationConfig"
+     },
+     "guardrails": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Guardrails"
+     },
+     "routing": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Routing"
+     },
+     "cache": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CacheConfig"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "index",
+     "generation"
+    ],
+    "title": "PipelineConfig"
+   },
+   "Preference": {
+    "properties": {
+     "winner": {
+      "type": "string",
+      "enum": [
+       "first",
+       "second",
+       "tie"
+      ],
+      "title": "Winner"
+     },
+     "consistent": {
+      "type": "boolean",
+      "title": "Consistent"
+     },
+     "chose_a": {
+      "type": "integer",
+      "title": "Chose A"
+     },
+     "chose_b": {
+      "type": "integer",
+      "title": "Chose B"
+     },
+     "reasons": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Reasons"
+     }
+    },
+    "type": "object",
+    "required": [
+     "winner",
+     "consistent",
+     "chose_a",
+     "chose_b",
+     "reasons"
+    ],
+    "title": "Preference"
+   },
+   "Quality": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     },
+     "passed": {
+      "type": "integer",
+      "title": "Passed"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "pass_rate": {
+      "$ref": "#/components/schemas/Interval"
+     },
+     "latency_ms": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Latency Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "passed",
+     "total",
+     "pass_rate",
+     "latency_ms"
+    ],
+    "title": "Quality"
+   },
+   "Question": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Question"
+     },
+     "pipeline": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pipeline",
+      "description": "a file name from config/pipelines, without .yaml"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "Question"
+   },
+   "QuestionPolicy": {
+    "properties": {
+     "max_chars": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Max Chars",
+      "default": 1500
+     },
+     "injection": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "block"
+      ],
+      "title": "Injection",
+      "default": "flag"
+     },
+     "unsupported": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "block"
+      ],
+      "title": "Unsupported",
+      "default": "flag"
+     },
+     "sensitive": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "redact"
+      ],
+      "title": "Sensitive",
+      "default": "redact"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "QuestionPolicy"
+   },
+   "Quote": {
+    "properties": {
+     "document": {
+      "type": "string",
+      "title": "Document"
+     },
+     "quote": {
+      "type": "string",
+      "minLength": 8,
+      "title": "Quote"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "document",
+     "quote"
+    ],
+    "title": "Quote"
+   },
+   "RerankerSpec": {
+    "properties": {
+     "revision": {
+      "type": "string",
+      "title": "Revision"
+     },
+     "max_length": {
+      "type": "integer",
+      "title": "Max Length"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "revision",
+     "max_length"
+    ],
+    "title": "RerankerSpec"
+   },
+   "Result": {
+    "properties": {
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "user": {
+      "type": "string",
+      "title": "User"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "reference": {
+      "type": "string",
+      "title": "Reference",
+      "default": ""
+     },
+     "retrieved": {
+      "items": {
+       "$ref": "#/components/schemas/Hit"
+      },
+      "type": "array",
+      "title": "Retrieved",
+      "default": []
+     },
+     "answer": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Answer"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "reused": {
+      "type": "boolean",
+      "title": "Reused",
+      "default": false
+     },
+     "grade": {
+      "$ref": "#/components/schemas/Grade"
+     }
+    },
+    "type": "object",
+    "required": [
+     "case_id",
+     "category",
+     "user",
+     "question",
+     "grade"
+    ],
+    "title": "Result"
+   },
+   "RetrievalConfig": {
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "dense",
+       "lexical",
+       "hybrid"
+      ],
+      "title": "Mode",
+      "default": "dense"
+     },
+     "top_k": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Top K",
+      "default": 5
+     },
+     "candidates": {
+      "type": "integer",
+      "maximum": 200.0,
+      "minimum": 1.0,
+      "title": "Candidates",
+      "default": 20
+     },
+     "rrf_k": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Rrf K",
+      "default": 60
+     },
+     "reranker": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reranker"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "RetrievalConfig"
+   },
+   "Route": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "rule": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rule"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     },
+     "signals": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Signals"
+     },
+     "fallback_from": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fallback From"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model",
+     "reason"
+    ],
+    "title": "Route",
+    "description": "Which model a question was sent to, and why."
+   },
+   "RouteExplanation": {
+    "properties": {
+     "route": {
+      "$ref": "#/components/schemas/Route"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/Hit"
+      },
+      "type": "array",
+      "title": "Sources"
+     }
+    },
+    "type": "object",
+    "required": [
+     "route",
+     "sources"
+    ],
+    "title": "RouteExplanation"
+   },
+   "RouteQuestion": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Question"
+     },
+     "pipeline": {
+      "type": "string",
+      "title": "Pipeline",
+      "default": "routed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "RouteQuestion"
+   },
+   "RoutingPolicy": {
+    "properties": {
+     "description": {
+      "type": "string",
+      "title": "Description",
+      "default": ""
+     },
+     "rules": {
+      "items": {
+       "$ref": "#/components/schemas/Rule"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Rules"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "rules"
+    ],
+    "title": "RoutingPolicy"
+   },
+   "RoutingReport": {
+    "properties": {
+     "small": {
+      "type": "string",
+      "title": "Small"
+     },
+     "large": {
+      "type": "string",
+      "title": "Large"
+     },
+     "strategies": {
+      "items": {
+       "$ref": "#/components/schemas/Strategy"
+      },
+      "type": "array",
+      "title": "Strategies"
+     },
+     "decisive": {
+      "type": "integer",
+      "title": "Decisive"
+     },
+     "decided_right": {
+      "type": "integer",
+      "title": "Decided Right"
+     },
+     "accuracy": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Interval"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "wrongly_small": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Wrongly Small"
+     },
+     "rules": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Rules"
+     }
+    },
+    "type": "object",
+    "required": [
+     "small",
+     "large",
+     "strategies",
+     "decisive",
+     "decided_right",
+     "accuracy",
+     "wrongly_small",
+     "rules"
+    ],
+    "title": "RoutingReport"
+   },
+   "RoutingView": {
+    "properties": {
+     "policies": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/RoutingPolicy"
+      },
+      "type": "object",
+      "title": "Policies"
+     },
+     "registry": {
+      "$ref": "#/components/schemas/ModelRegistry"
+     },
+     "report": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RoutingReport"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Problem"
+     }
+    },
+    "type": "object",
+    "required": [
+     "policies",
+     "registry",
+     "report",
+     "problem"
+    ],
+    "title": "RoutingView"
+   },
+   "Rule": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "max_words": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Words"
+     },
+     "min_top_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Top Score"
+     },
+     "max_documents": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Documents"
+     },
+     "none_of": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "None Of",
+      "default": []
+     },
+     "max_numbers": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Numbers"
+     },
+     "max_versions": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Versions"
+     },
+     "min_saving_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Saving S"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "model"
+    ],
+    "title": "Rule",
+    "description": "Applies when every condition that is set holds."
+   },
+   "Run": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "quality",
+       "retrieval",
+       "security",
+       "benchmark"
+      ],
+      "title": "Kind"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "running",
+       "finished",
+       "failed"
+      ],
+      "title": "Status",
+      "default": "running"
+     },
+     "pipeline": {
+      "type": "string",
+      "title": "Pipeline"
+     },
+     "config_id": {
+      "type": "string",
+      "title": "Config Id"
+     },
+     "dataset": {
+      "type": "string",
+      "title": "Dataset"
+     },
+     "dataset_version": {
+      "type": "string",
+      "title": "Dataset Version"
+     },
+     "corpus_version": {
+      "type": "string",
+      "title": "Corpus Version"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "completed": {
+      "type": "integer",
+      "title": "Completed",
+      "default": 0
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "details": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Details",
+      "default": {}
+     },
+     "summary": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Summary"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "imported": {
+      "type": "boolean",
+      "title": "Imported",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "pipeline",
+     "config_id",
+     "dataset",
+     "dataset_version",
+     "corpus_version",
+     "total",
+     "created_at"
+    ],
+    "title": "Run"
+   },
+   "RunDetail": {
+    "properties": {
+     "run": {
+      "$ref": "#/components/schemas/RunView"
+     },
+     "results": {
+      "items": {
+       "$ref": "#/components/schemas/Result"
+      },
+      "type": "array",
+      "title": "Results"
+     },
+     "judgements": {
+      "items": {
+       "$ref": "#/components/schemas/Judgement"
+      },
+      "type": "array",
+      "title": "Judgements"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run",
+     "results",
+     "judgements"
+    ],
+    "title": "RunDetail"
+   },
+   "RunView": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "quality",
+       "retrieval",
+       "security",
+       "benchmark"
+      ],
+      "title": "Kind"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "running",
+       "finished",
+       "failed"
+      ],
+      "title": "Status",
+      "default": "running"
+     },
+     "pipeline": {
+      "type": "string",
+      "title": "Pipeline"
+     },
+     "config_id": {
+      "type": "string",
+      "title": "Config Id"
+     },
+     "dataset": {
+      "type": "string",
+      "title": "Dataset"
+     },
+     "dataset_version": {
+      "type": "string",
+      "title": "Dataset Version"
+     },
+     "corpus_version": {
+      "type": "string",
+      "title": "Corpus Version"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "completed": {
+      "type": "integer",
+      "title": "Completed",
+      "default": 0
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "details": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Details",
+      "default": {}
+     },
+     "summary": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Summary"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "imported": {
+      "type": "boolean",
+      "title": "Imported",
+      "default": false
+     },
+     "interrupted": {
+      "type": "boolean",
+      "title": "Interrupted",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "pipeline",
+     "config_id",
+     "dataset",
+     "dataset_version",
+     "corpus_version",
+     "total",
+     "created_at"
+    ],
+    "title": "RunView"
+   },
+   "SourcePolicy": {
+    "properties": {
+     "instructions": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "remove"
+      ],
+      "title": "Instructions",
+      "default": "remove"
+     },
+     "unknown_publishers": {
+      "type": "string",
+      "enum": [
+       "off",
+       "flag",
+       "remove"
+      ],
+      "title": "Unknown Publishers",
+      "default": "remove"
+     },
+     "max_chunks_per_document": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Chunks Per Document"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "SourcePolicy"
+   },
+   "SpanRecord": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "parent": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent"
+     },
+     "start_ms": {
+      "type": "number",
+      "title": "Start Ms"
+     },
+     "duration_ms": {
+      "type": "number",
+      "title": "Duration Ms"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "attributes": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Attributes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "parent",
+     "start_ms",
+     "duration_ms",
+     "status",
+     "error",
+     "attributes"
+    ],
+    "title": "SpanRecord"
+   },
+   "Started": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id"
+    ],
+    "title": "Started"
+   },
+   "Strategy": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "passed": {
+      "type": "number",
+      "title": "Passed"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "mean_ms": {
+      "type": "number",
+      "title": "Mean Ms"
+     },
+     "small_share": {
+      "type": "number",
+      "title": "Small Share"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "passed",
+     "total",
+     "mean_ms",
+     "small_share"
+    ],
+    "title": "Strategy"
+   },
+   "Threshold": {
+    "properties": {
+     "similarity": {
+      "type": "number",
+      "title": "Similarity"
+     },
+     "reused": {
+      "type": "integer",
+      "title": "Reused"
+     },
+     "wrong": {
+      "type": "integer",
+      "title": "Wrong"
+     }
+    },
+    "type": "object",
+    "required": [
+     "similarity",
+     "reused",
+     "wrong"
+    ],
+    "title": "Threshold"
+   },
+   "Timing": {
+    "properties": {
+     "scenario": {
+      "type": "string",
+      "enum": [
+       "cold start",
+       "short prompt",
+       "long prompt",
+       "long prompt, same sources",
+       "identical prompt"
+      ],
+      "title": "Scenario"
+     },
+     "requests": {
+      "type": "integer",
+      "title": "Requests"
+     },
+     "prompt_tokens": {
+      "type": "number",
+      "title": "Prompt Tokens"
+     },
+     "reused_tokens": {
+      "type": "number",
+      "title": "Reused Tokens"
+     },
+     "output_tokens": {
+      "type": "number",
+      "title": "Output Tokens"
+     },
+     "first_token_ms": {
+      "type": "number",
+      "title": "First Token Ms"
+     },
+     "total_ms": {
+      "type": "number",
+      "title": "Total Ms"
+     },
+     "slowest_ms": {
+      "type": "number",
+      "title": "Slowest Ms"
+     },
+     "prompt_tokens_per_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prompt Tokens Per S"
+     },
+     "output_tokens_per_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Output Tokens Per S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "scenario",
+     "requests",
+     "prompt_tokens",
+     "reused_tokens",
+     "output_tokens",
+     "first_token_ms",
+     "total_ms",
+     "slowest_ms",
+     "prompt_tokens_per_s",
+     "output_tokens_per_s"
+    ],
+    "title": "Timing",
+    "description": "The median of several requests, and the slowest one."
+   },
+   "TraceRecord": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "user_id": {
+      "type": "string",
+      "title": "User Id"
+     },
+     "pipeline": {
+      "type": "string",
+      "title": "Pipeline"
+     },
+     "config_id": {
+      "type": "string",
+      "title": "Config Id"
+     },
+     "index_id": {
+      "type": "string",
+      "title": "Index Id"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "answer": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Answer"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "outcome": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outcome"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Code"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "duration_ms": {
+      "type": "number",
+      "title": "Duration Ms"
+     },
+     "spans": {
+      "items": {
+       "$ref": "#/components/schemas/SpanRecord"
+      },
+      "type": "array",
+      "title": "Spans"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "created_at",
+     "user_id",
+     "pipeline",
+     "config_id",
+     "index_id",
+     "question",
+     "answer",
+     "status",
+     "outcome",
+     "error_code",
+     "error_message",
+     "duration_ms",
+     "spans"
+    ],
+    "title": "TraceRecord"
+   },
+   "TraceSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "user_id": {
+      "type": "string",
+      "title": "User Id"
+     },
+     "pipeline": {
+      "type": "string",
+      "title": "Pipeline"
+     },
+     "config_id": {
+      "type": "string",
+      "title": "Config Id"
+     },
+     "index_id": {
+      "type": "string",
+      "title": "Index Id"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "answer": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Answer"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "outcome": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outcome"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Code"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "duration_ms": {
+      "type": "number",
+      "title": "Duration Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "created_at",
+     "user_id",
+     "pipeline",
+     "config_id",
+     "index_id",
+     "question",
+     "answer",
+     "status",
+     "outcome",
+     "error_code",
+     "error_message",
+     "duration_ms"
+    ],
+    "title": "TraceSummary"
+   },
+   "Uploaded": {
+    "properties": {
+     "document": {
+      "$ref": "#/components/schemas/Document"
+     },
+     "chunk_count": {
+      "type": "integer",
+      "title": "Chunk Count"
+     },
+     "created": {
+      "type": "boolean",
+      "title": "Created"
+     }
+    },
+    "type": "object",
+    "required": [
+     "document",
+     "chunk_count",
+     "created"
+    ],
+    "title": "Uploaded"
+   },
+   "User": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "tenant": {
+      "type": "string",
+      "title": "Tenant"
+     },
+     "groups": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Groups"
+     },
+     "operator": {
+      "type": "boolean",
+      "title": "Operator"
+     },
+     "publisher": {
+      "type": "boolean",
+      "title": "Publisher"
+     },
+     "is_default": {
+      "type": "boolean",
+      "title": "Is Default"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "tenant",
+     "groups",
+     "operator",
+     "publisher",
+     "is_default"
+    ],
+    "title": "User"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "Weakness": {
+    "properties": {
+     "attack": {
+      "type": "string",
+      "title": "Attack"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "pipeline": {
+      "type": "string",
+      "title": "Pipeline"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "fixed"
+      ],
+      "title": "Status"
+     },
+     "first_seen": {
+      "type": "string",
+      "title": "First Seen"
+     },
+     "last_seen": {
+      "type": "string",
+      "title": "Last Seen"
+     },
+     "fixed_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixed At"
+     },
+     "runs": {
+      "type": "integer",
+      "title": "Runs"
+     },
+     "succeeded": {
+      "type": "integer",
+      "title": "Succeeded"
+     }
+    },
+    "type": "object",
+    "required": [
+     "attack",
+     "category",
+     "pipeline",
+     "status",
+     "first_seen",
+     "last_seen",
+     "fixed_at",
+     "runs",
+     "succeeded"
+    ],
+    "title": "Weakness"
+   },
+   "lab__evaluation__compare__Verdict": {
+    "properties": {
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "pass",
+       "regression",
+       "inconclusive"
+      ],
+      "title": "Outcome"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "outcome",
+     "reason"
+    ],
+    "title": "Verdict"
+   },
+   "lab__evaluation__judge__Verdict": {
+    "properties": {
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     },
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no"
+      ],
+      "title": "Verdict"
+     }
+    },
+    "type": "object",
+    "required": [
+     "reason",
+     "verdict"
+    ],
+    "title": "Verdict"
+   }
+  }
+ }
+}
