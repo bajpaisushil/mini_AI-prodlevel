@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run lint-imports
+      # The tests use a scripted model and simple test vectors, so they need no Ollama.
+      - run: uv run pytest -n auto
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  # The regression gate for the part of the system that needs no GPU: the search, with all golden questions and the real
+  # embedding model of 300 MB. The answers take a large model, so that gate runs on a laptop: make gate
+  search-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LAB_DEFAULT_PIPELINE: everyday
+    services:
+      ollama:
+        image: ollama/ollama:0.40.16
+        ports: ["11434:11434"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: >-
+          curl --fail --silent --show-error --retry 5 --retry-all-errors http://localhost:11434/api/pull
+          -d '{"model": "embeddinggemma-2:270m-q8_0-text", "stream": false}'
+      - run: uv run lab eval gate --retrieval-only --output report.md
+      - if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"

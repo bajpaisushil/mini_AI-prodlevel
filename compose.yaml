@@ -1,0 +1,27 @@
+# Optional. Start Ollama on this computer first, then:
+#   docker compose run --rm lab lab setup      downloads the models and loads the sample documents
+#   docker compose up                          http://localhost:8000
+
+services:
+  lab:
+    build: .
+    ports:
+      # Only this computer can connect. The user switcher is no login, so the port must not be open to a network.
+      - "127.0.0.1:8000:8000"
+    environment:
+      LAB_OLLAMA_URL: http://host.docker.internal:11434
+      # "Remote" from the container's point of view. The address is this computer, so no document leaves it.
+      LAB_ALLOW_REMOTE_OLLAMA: "true"
+      # The container only sees the memory given to Docker, so "auto" often chooses the small model. To decide yourself,
+      # write LAB_DEFAULT_PIPELINE=everyday into a .env file before the first command.
+      LAB_DEFAULT_PIPELINE: ${LAB_DEFAULT_PIPELINE:-auto}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - data:/app/data
+      # Questions edited in the browser and saved baselines belong into this folder, not into the container.
+      - ./datasets:/app/datasets
+      - ./evaluation:/app/evaluation
+
+volumes:
+  data:

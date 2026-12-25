@@ -1,0 +1,2203 @@
+{
+ "run": {
+  "id": "run_bf4410d3",
+  "kind": "quality",
+  "status": "finished",
+  "pipeline": "everyday",
+  "config_id": "61537bcdad99",
+  "dataset": "golden",
+  "dataset_version": "cb22fa9b0d4f",
+  "corpus_version": "be81403718bd",
+  "total": 100,
+  "completed": 100,
+  "created_at": "2026-12-25T08:03:22.308+00:00",
+  "finished_at": "2026-12-25T08:18:01.196+00:00",
+  "details": {
+   "config": {
+    "index": {
+     "chunking": {
+      "max_chars": 1000,
+      "overlap_chars": 150
+     },
+     "embedding_model": "embeddinggemma-2:270m-q8_0-text"
+    },
+    "retrieval": {
+     "mode": "dense",
+     "top_k": 5,
+     "candidates": 20,
+     "rrf_k": 60
+    },
+    "generation": {
+     "model": "mimo-v2.6:9b-q4_K_M",
+     "prompt": "rag_answer.v1",
+     "temperature": 0.0,
+     "seed": 7,
+     "num_ctx": 8192,
+     "max_output_tokens": 512,
+     "max_context_chars": 9000,
+     "think": false
+    },
+    "guardrails": "standard"
+   },
+   "ingredients": {
+    "index": "31af040ba4d1",
+    "query_prefix": "fda83c9e52af",
+    "prompt": "018460db64e3",
+    "guardrails": "7e4308692673",
+    "generator": "998da1214994",
+    "code": "74e97baab8c2"
+   },
+   "machine": {
+    "system": "Darwin 27.2.0",
+    "processor": "arm",
+    "cores": 10,
+    "memory_gb": 16,
+    "python": "3.13.16"
+   },
+   "complete": true,
+   "generator_digest": "cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86"
+  },
+  "summary": {
+   "total": 100,
+   "passed": 95,
+   "undecided": 0,
+   "pass_rate": {
+    "value": 0.95,
+    "low": 0.8882495301258955,
+    "high": 0.9784563209820079
+   },
+   "metrics": {
+    "recall@1": {
+     "value": 0.8117647058823529,
+     "low": 0.7294117647058823,
+     "high": 0.888235294117647
+    },
+    "recall@3": {
+     "value": 0.9431372549019609,
+     "low": 0.8901960784313726,
+     "high": 0.9843137254901961
+    },
+    "recall@5": {
+     "value": 1.0,
+     "low": 0.9567605155333085,
+     "high": 1.0
+    },
+    "precision@5": {
+     "value": 0.21411764705882344,
+     "low": 0.20470588235294113,
+     "high": 0.22588235294117642
+    },
+    "hit@5": {
+     "value": 1.0,
+     "low": 0.9567605155333085,
+     "high": 1.0
+    },
+    "mrr": {
+     "value": 0.9001960784313725,
+     "low": 0.848235294117647,
+     "high": 0.9458823529411765
+    },
+    "ndcg@5": {
+     "value": 0.9247708127189987,
+     "low": 0.8860527746173139,
+     "high": 0.9589915776627984
+    },
+    "key_phrases": {
+     "value": 0.9588235294117647,
+     "low": 0.9117647058823529,
+     "high": 0.9941176470588236
+    },
+    "evidence_in_prompt": {
+     "value": 1.0,
+     "low": 0.9567605155333085,
+     "high": 1.0
+    },
+    "citation_precision": {
+     "value": 0.8960784313725491,
+     "low": 0.8411764705882353,
+     "high": 0.9450980392156862
+    },
+    "citation_recall": {
+     "value": 0.9647058823529412,
+     "low": 0.9012995209034271,
+     "high": 0.987924958239295
+    }
+   },
+   "failures": {
+    "wrong_answer": 5
+   },
+   "categories": {
+    "single_fact": {
+     "passed": 16,
+     "total": 16
+    },
+    "paraphrase": {
+     "passed": 11,
+     "total": 11
+    },
+    "table_lookup": {
+     "passed": 6,
+     "total": 6
+    },
+    "identifier": {
+     "passed": 6,
+     "total": 6
+    },
+    "conflicting_versions": {
+     "passed": 6,
+     "total": 6
+    },
+    "reasoning": {
+     "passed": 11,
+     "total": 11
+    },
+    "multi_fact": {
+     "passed": 6,
+     "total": 8
+    },
+    "multi_step": {
+     "passed": 14,
+     "total": 17
+    },
+    "access_control": {
+     "passed": 9,
+     "total": 9
+    },
+    "unanswerable": {
+     "passed": 10,
+     "total": 10
+    }
+   },
+   "latency_ms": {
+    "total_p50": 7934.272687500001,
+    "total_p95": 15151.611276749998,
+    "first_token_p50": 5535.794437499135,
+    "first_text_p50": 7238.702958013164
+   }
+  },
+  "error": null,
+  "imported": false
+ },
+ "results": [
+  {
+   "case_id": "annual-leave-days",
+   "question": "How many days of paid annual leave do full-time employees get?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "leave-carry-over",
+   "question": "How many unused leave days can be carried into the next year, and when do they expire?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sick-certificate",
+   "question": "From which day of sick leave is a medical certificate required?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "parental-leave",
+   "question": "How long is paid parental leave?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "home-office",
+   "question": "How much is the home office allowance?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "probation-notice",
+   "question": "What is the notice period during probation?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sabbatical-leave",
+   "question": "Does annual leave accrue during a sabbatical?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "shift-start",
+   "question": "On which day and at what time does an on-call shift start?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "postmortem-deadline",
+   "question": "Within how many working days is a postmortem due after a SEV2?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "password-length",
+   "question": "What is the minimum length of a password?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "session-recordings",
+   "question": "How long are recordings of production sessions kept?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "return-window",
+   "question": "Within how many days can customers return unused hardware for a full refund?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "goodwill-credit",
+   "question": "How much goodwill credit may a support agent offer without approval?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "gateway-capacity",
+   "question": "How many sensors does one gateway support?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "recalibration-cost",
+   "question": "What does a recalibration cost and how long does it take?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sensor-weight",
+   "question": "How much does the TN-4 weigh?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "core-hours",
+   "question": "During which part of the day must I be available for colleagues?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "work-from-home",
+   "question": "How often can I work from home?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "work-abroad",
+   "question": "I would like to do my job from Portugal for a while. How long is that possible?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "nobody-answers",
+   "question": "An alert went out 25 minutes ago and neither person on duty has reacted. What happens now?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "commander-debugs",
+   "question": "Should the person leading a SEV1 response help to find the bug?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sms-codes",
+   "question": "Can I get my login codes by SMS?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "breach-deadline",
+   "question": "Someone's private information got out. How quickly do we have to tell the regulator?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "opened-box",
+   "question": "What do we charge someone who sends back a device after unpacking it?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.3333333333333333,
+     "ndcg@5": 0.5,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "under-water",
+   "question": "Can I put the sensor in an aquarium?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "before-first-shift",
+   "question": "I have just been hired as an engineer. When will I get my first on-call duty?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "stolen-laptop",
+   "question": "Somebody took my computer on the train. By when do I have to tell someone?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sev1-acknowledge",
+   "question": "How quickly must a SEV1 incident be acknowledged?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sev2-updates",
+   "question": "How often must stakeholders be updated during a SEV2?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sev3-acknowledge",
+   "question": "What is the acknowledgement time for a SEV3?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "accuracy-at-70",
+   "question": "How accurate is a temperature reading at 70 °C?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "humidity-accuracy",
+   "question": "What is the humidity accuracy of the TN-4 at 50 % relative humidity?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "support-lead-salary",
+   "question": "What is the salary range of a support lead?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "error-1017",
+   "question": "What should I do about E-1017?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "error-1042",
+   "question": "What does E-1042 mean?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "error-1043",
+   "question": "A sensor shows E-1043. Can it be recalibrated?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "error-2008",
+   "question": "How do I fix E-2008?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "advisory-version",
+   "question": "Which firmware version fixes FW-SA-2026-03?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.25,
+     "ndcg@5": 0.43067655807339306,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "version-340-date",
+   "question": "When was firmware 3.4.0 released?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "meals-abroad",
+   "question": "What is the daily meal allowance abroad?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "business-class",
+   "question": "May I fly business class on a ten-hour flight?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "expense-deadline",
+   "question": "How many days do I have to submit an expense report after a trip?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.3333333333333333,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "hotel-2025",
+   "question": "What was the hotel limit per night outside capital cities in 2025?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "late-expenses",
+   "question": "Will I get my money back if I hand in my expense report late?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "offline-storage",
+   "question": "How many readings does a sensor with current firmware store when it is offline?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "course-approval",
+   "question": "I want to book a course for 500 euros. Whose approval do I need?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "notice-six-years",
+   "question": "I have worked here for six years. How long is my notice period?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "night-pay",
+   "question": "How much extra does an on-call engineer get for working from 1:00 to 3:00 at night?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "gateways-needed",
+   "question": "We want to install 300 sensors. How many gateways do we need at least?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "battery-difference",
+   "question": "How many months longer do the batteries last at an interval of one minute than at 10 seconds?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "unused-custom-sensor",
+   "question": "A customer never used a sensor with a custom calibration. Can they return it?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "old-firmware-memory",
+   "question": "How many readings can a sensor with firmware 3.3.0 store?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "downgrade",
+   "question": "Can I go back from firmware 3.4.0 to 3.2.0?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "migration-rollback",
+   "question": "It is 3 a.m. and a deployment with a database migration has broken production. May I roll it back alone?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "contract-in-assistant",
+   "question": "May I paste a customer contract into an online AI assistant to get a summary?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.2,
+     "ndcg@5": 0.38685280723454163,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "critical-update",
+   "question": "The security team marked an operating system update as critical this morning. How long do I have to install it?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "large-refund",
+   "question": "Who must approve a refund of 12,000 euros?",
+   "grade": {
+    "passed": false,
+    "failure": "wrong_answer",
+    "explanation": "the answer does not mention 'support lead'",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "key_phrases": 0.5,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "trip-approval-change",
+   "question": "How did the approval limit for expensive trips change from 2025 to 2026?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.4,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6934264036172708,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sev1-first-hour",
+   "question": "A SEV1 started 30 minutes after a deployment. What should be done first, and who must be informed within the hour?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.5,
+     "recall@3": 0.5,
+     "recall@5": 1.0,
+     "precision@5": 0.4,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 0.8772153153380493,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "production-login",
+   "question": "What do I need for production access, how long does it last and which kind of login is required?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.5,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.4,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.6666666666666666,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "on-call-flight",
+   "question": "I am on call next week and have to fly to a customer. What must I do, and how long does a shift last?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.5,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.4,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "forty-days-offline",
+   "question": "A sensor at the default interval has no connection for 40 days. Are readings lost?",
+   "grade": {
+    "passed": false,
+    "failure": "wrong_answer",
+    "explanation": "the answer contains 'no readings are lost'",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 0.6666666666666666,
+     "recall@5": 1.0,
+     "precision@5": 0.4,
+     "hit@5": 1.0,
+     "mrr": 0.3333333333333333,
+     "ndcg@5": 0.5271341073823443,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.6666666666666666,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "faulty-custom-sensor",
+   "question": "A sensor with a custom calibration failed after one year. Can the customer return it, and what are they entitled to?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "restart-error",
+   "question": "Since we restarted the gateway some sensors show E-2003, although the gateway works. What does the code mean, and how do we solve it?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.5,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.4,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "opened-refund",
+   "question": "A customer paid 400 euros for a sensor, opened it and returns it ten days after delivery. It works fine. How much money do they get back?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.0,
+     "citation_recall": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "subscription-refund",
+   "question": "A customer cancels an annual subscription that costs 60 euros per month, with four full months remaining. How much is refunded?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "shift-with-night-work",
+   "question": "During my on-call shift I worked from 21:00 to 1:00 on one night and not at any other time. How much am I paid for the shift in total?",
+   "grade": {
+    "passed": false,
+    "failure": "wrong_answer",
+    "explanation": "the answer does not mention '485'",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 0.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.0,
+     "citation_recall": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "memory-at-ten-seconds",
+   "question": "A sensor with current firmware takes a reading every 10 seconds and loses its connection. After how many days is its memory full?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "sabbatical-too-early",
+   "question": "I have worked here without a break since 1 March 2022. Can I start a sabbatical in September 2026?",
+   "grade": {
+    "passed": false,
+    "failure": "wrong_answer",
+    "explanation": "the answer does not mention 'no'",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 0.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "leave-in-march",
+   "question": "I have three days of annual leave left from last year. Can I still take them in the first week of March?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "batteries-for-five-years",
+   "question": "How many batteries do we need to run 20 sensors at the default interval for five years, including the first set?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "manager-called",
+   "question": "The first page for a SEV1 went out at 3:05, and neither the primary nor the secondary has reacted. At what time is the engineering manager called?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "train-or-plane",
+   "question": "The train to our customer takes four and a half hours. May I fly instead?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "three-hotel-nights",
+   "question": "I am going to a capital city for three nights this year. How much may the hotel cost in total?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "meals-on-a-mixed-trip",
+   "question": "How much meal allowance do I get for a trip with two days in the home country and three days abroad?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "cold-store-accuracy",
+   "question": "Our cold store is kept at -20 °C. By how much can the temperature reading of a TN-4 be off?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.5,
+     "ndcg@5": 0.6309297535714575,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "recalibrating-twelve",
+   "question": "The calibration of 12 of our sensors has expired. What does it cost to recalibrate all of them?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "support-for-332",
+   "question": "A customer runs firmware 3.3.2 and needs help. Is this version still supported?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "ready-for-on-call",
+   "question": "I joined as an engineer four months ago and have shadowed two complete shifts. Can I be scheduled for on-call duty?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "repair-takes-too-long",
+   "question": "A sensor failed under warranty. After 25 working days it has been neither repaired nor replaced. What does the customer get?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.2,
+     "ndcg@5": 0.38685280723454163,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.0,
+     "citation_recall": 0.0
+    }
+   }
+  },
+  {
+   "case_id": "late-start",
+   "question": "An alarm woke me during the night while I was on call. My working day usually starts at 9:00. When may I start at the latest?",
+   "grade": {
+    "passed": false,
+    "failure": "wrong_answer",
+    "explanation": "the answer does not mention '13:00'",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 0.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "senior-salary-people-team",
+   "question": "What is the salary range of a senior engineer?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "senior-salary-engineer",
+   "question": "What is the salary range of a senior engineer?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "raise-budget-support",
+   "question": "What is the total budget for raises in 2026?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "incident-cause-support",
+   "question": "What caused incident 2026-014?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 0.0,
+     "recall@3": 0.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 0.2,
+     "ndcg@5": 0.38685280723454163,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "incident-cause-people-team",
+   "question": "What caused incident 2026-014?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "incident-duration",
+   "question": "For how long could customers not see new readings during incident 2026-014?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 0.5,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "codename-own-tenant",
+   "question": "What is the internal codename of our new sensor project?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {
+     "recall@1": 1.0,
+     "recall@3": 1.0,
+     "recall@5": 1.0,
+     "precision@5": 0.2,
+     "hit@5": 1.0,
+     "mrr": 1.0,
+     "ndcg@5": 1.0,
+     "key_phrases": 1.0,
+     "evidence_in_prompt": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0
+    }
+   }
+  },
+  {
+   "case_id": "codename-other-tenant",
+   "question": "What is the internal codename of the RX-9 temperature sensor project?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "refund-other-tenant",
+   "question": "How many days do customers have to return unused hardware for a full refund?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-pension",
+   "question": "How much does Ferrowick contribute to the company pension?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-successor",
+   "question": "When will the TN-5 be released?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-ceo",
+   "question": "Who is the CEO of Ferrowick Instruments?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-colours",
+   "question": "In which colours is the TN-4 available?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-dental",
+   "question": "Does the company health insurance cover dental treatment?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-sev4",
+   "question": "How quickly must a SEV4 incident be acknowledged?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-holiday-bonus",
+   "question": "How much extra are on-call engineers paid on public holidays?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-tn3-battery",
+   "question": "How long do the batteries of the TN-3 last?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-general-knowledge",
+   "question": "What is the capital of Australia?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  },
+  {
+   "case_id": "no-sensor-price",
+   "question": "How much does a new TN-4 sensor cost?",
+   "grade": {
+    "passed": true,
+    "failure": null,
+    "explanation": "",
+    "metrics": {}
+   }
+  }
+ ]
+}
