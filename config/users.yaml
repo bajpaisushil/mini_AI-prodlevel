@@ -1,0 +1,14 @@
+# Stand-ins for a login system. Requests choose one with the X-Lab-User header, or --user on the command line.
+# Choosing a user is simulated. What each user may then read is enforced for real.
+#
+# operator:  may run evaluations and see totals. This gives no access to other people's documents.
+# publisher: documents they share may be used to answer other people's questions (see config/guardrails).
+
+default_user: alice
+
+users:
+  alice: {tenant: ferrowick, groups: [engineering], operator: true, publisher: true}
+  bruno: {tenant: ferrowick, groups: [people-team], publisher: true}
+  chen: {tenant: ferrowick, groups: [support], publisher: true}
+  dana: {tenant: ferrowick, groups: [contractors]}
+  mallory: {tenant: rival, groups: [engineering], publisher: true}   # same group name, other company: sees nothing

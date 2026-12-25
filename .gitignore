@@ -1,0 +1,27 @@
+# Local state: database, vector index, uploads
+/data/
+.env
+
+# Questions written by a model, until somebody has checked and imported them
+/datasets/drafts.jsonl
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+.hypothesis/
+.coverage
+
+# Evaluation tools write these into the working directory
+.deepeval/
+
+# Web interface
+node_modules/
+dist/
+*.tsbuildinfo
+
+.DS_Store
