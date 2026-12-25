@@ -9,6 +9,9 @@ whether it can be trusted: evaluation, attacks, guardrails, model routing, bench
 
 **No cloud, no API keys, no cost.** Models run in [Ollama](https://ollama.com), documents never leave the computer.
 
+**[Open the online demo](https://localai-reliability-lab.vercel.app)** to look around without installing anything. It is
+the web interface with recorded answers.
+
 ![The playground with two pipelines side by side](docs/images/playground.png)
 
 *One question, two models. The large one calculates correctly and needs 12 seconds. The small one answers after 3.8
@@ -35,8 +38,8 @@ How it all fits together is in [architecture.md](docs/architecture.md).
 
 ## Quickstart
 
-**Only want to look around?** Clone the repository and run `make demo`. It shows the web interface with recorded answers
-and needs nothing but Node.js: no models, no Python. [The same can be put online](docs/online-demo.md).
+**Only want to look around?** Open the [online demo](https://localai-reliability-lab.vercel.app), or run `make demo` in a
+clone of this repository. That needs nothing but Node.js: no models, no Python. [How the demo works](docs/online-demo.md)
 
 For the real thing you need a Mac with Apple silicon (macOS 14 or newer) or Linux (on Windows: WSL), with at least 8 GB of memory, and:
 

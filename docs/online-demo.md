@@ -1,5 +1,7 @@
 # Online demo
 
+**[localai-reliability-lab.vercel.app](https://localai-reliability-lab.vercel.app)**
+
 Code: [`web/demo`](../web/demo), [`web/src/api/demo.ts`](../web/src/api/demo.ts). Settings: [`vercel.json`](../vercel.json)
 
 ## What it is
@@ -7,6 +9,8 @@ Code: [`web/demo`](../web/demo), [`web/src/api/demo.ts`](../web/src/api/demo.ts)
 The lab itself does not belong on the internet: it needs Ollama and several gigabytes of memory, and it has no login.
 The demo is its web interface with **recorded answers**. The pages are the same, but every request is answered from a
 recording of the real API. No model runs, nothing is stored, and nothing costs money.
+
+The same on your own computer:
 
 ```bash
 make demo     # http://127.0.0.1:4173, needs only Node.js
@@ -34,7 +38,7 @@ Whatever does not work says so, and why.
 The answers in the playground are those of the latest test run of each pipeline. They appear faster than the model wrote
 them. The times next to them are the measured ones.
 
-## Put it online with Vercel
+## Put your own copy online with Vercel
 
 [`vercel.json`](../vercel.json) contains all settings. The free plan is enough for a personal project.
 
