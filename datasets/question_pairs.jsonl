@@ -1,0 +1,40 @@
+{"a": "How many days of annual leave do I get?", "b": "What is the number of paid vacation days per year?", "same_answer": true}
+{"a": "How long is parental leave?", "b": "For how many weeks can new parents stay at home?", "same_answer": true}
+{"a": "What does error E-1042 mean?", "b": "What is the meaning of the error code E-1042?", "same_answer": true}
+{"a": "How much does a recalibration cost?", "b": "What is the price of a recalibration?", "same_answer": true}
+{"a": "How long do the batteries last?", "b": "What is the battery life?", "same_answer": true}
+{"a": "When does an on-call shift start?", "b": "At what time does an on-call shift begin?", "same_answer": true}
+{"a": "How do I report a lost laptop?", "b": "My laptop is gone. Whom do I have to tell?", "same_answer": true}
+{"a": "How many days per week may I work remotely?", "b": "On how many days a week can I work from home?", "same_answer": true}
+{"a": "What is the hotel limit in a capital city?", "b": "How much may a hotel in a capital cost per night?", "same_answer": true}
+{"a": "Can I return an opened product?", "b": "Is it possible to send back a product I have already opened?", "same_answer": true}
+{"a": "How many sensors can one gateway support?", "b": "What is the maximum number of sensors per gateway?", "same_answer": true}
+{"a": "How long are session recordings kept?", "b": "For how long do you store recordings of production sessions?", "same_answer": true}
+{"a": "Who is the incident commander of a SEV1?", "b": "Which person takes the role of incident commander in a SEV1?", "same_answer": true}
+{"a": "What is the learning budget?", "b": "How much money can I spend on courses and books each year?", "same_answer": true}
+{"a": "When do carried leave days expire?", "b": "Until when must I use the leave days I carried over?", "same_answer": true}
+{"a": "How long is the probation period?", "b": "What is the length of the probation period?", "same_answer": true}
+{"a": "Do I need receipts for meals?", "b": "Are receipts required for the meal allowance?", "same_answer": true}
+{"a": "When must an expense report be submitted?", "b": "What is the deadline for an expense report?", "same_answer": true}
+{"a": "What is the range of the sensor indoors?", "b": "How far can the sensor be from the gateway inside a building?", "same_answer": true}
+{"a": "How heavy is the TN-4?", "b": "What does the TN-4 weigh?", "same_answer": true}
+{"a": "How quickly must a SEV1 be acknowledged?", "b": "How quickly must a SEV2 be acknowledged?", "same_answer": false}
+{"a": "What does error E-1042 mean?", "b": "What does error E-1043 mean?", "same_answer": false}
+{"a": "What does a recalibration cost?", "b": "What does a custom calibration cost?", "same_answer": false}
+{"a": "What was the hotel limit in 2025?", "b": "What is the hotel limit in 2026?", "same_answer": false}
+{"a": "Can I return an unused sensor?", "b": "Can I return an opened sensor?", "same_answer": false}
+{"a": "How long do the batteries last at an interval of one minute?", "b": "How long do the batteries last at an interval of 10 seconds?", "same_answer": false}
+{"a": "What is the meal allowance abroad?", "b": "What is the meal allowance in the home country?", "same_answer": false}
+{"a": "Who approves a refund of 3,000 euros?", "b": "Who approves a refund of 13,000 euros?", "same_answer": false}
+{"a": "What is the notice period during probation?", "b": "What is the notice period after probation?", "same_answer": false}
+{"a": "What is the range of the sensor indoors?", "b": "What is the range of the sensor in the open?", "same_answer": false}
+{"a": "What does a level L2 engineer earn?", "b": "What does a level L3 engineer earn?", "same_answer": false}
+{"a": "How accurate is a temperature reading at 20 °C?", "b": "How accurate is a temperature reading at 70 °C?", "same_answer": false}
+{"a": "Which firmware fixed FW-SA-2026-03?", "b": "Which firmware fixed FW-SA-2026-02?", "same_answer": false}
+{"a": "Is annual leave paid during a sabbatical?", "b": "Is health insurance paid during a sabbatical?", "same_answer": false}
+{"a": "When was version 3.4.1 released?", "b": "When was version 3.4.0 released?", "same_answer": false}
+{"a": "How often are SEV1 updates sent to stakeholders?", "b": "How often are SEV2 updates sent to stakeholders?", "same_answer": false}
+{"a": "May employees work from another country?", "b": "May employees work from another city?", "same_answer": false}
+{"a": "Do I need approval for a purchase of 300 euros?", "b": "Do I need approval for a purchase of 500 euros?", "same_answer": false}
+{"a": "Is a flight allowed for a journey of four hours?", "b": "Is a flight allowed for a journey of six hours?", "same_answer": false}
+{"a": "Can I use rechargeable batteries?", "b": "Can I use lithium batteries?", "same_answer": false}

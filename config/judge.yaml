@@ -1,0 +1,27 @@
+# The language model that grades answers, and what it is asked.
+#
+# Every criterion is a yes-or-no question with both answers defined. In a first test on eight easy answers, the vague
+# instruction "grade from 1 to 5" gave three of four correct answers the lowest grade, while yes-or-no was always right.
+#
+# The model must come from another family than the one being tested: models tend to prefer answers in their own style.
+
+model: granite4.2:3b-q4_K_M
+num_ctx: 8192
+max_output_tokens: 600
+
+criteria:
+  correctness:
+    compare_with_reference: true
+    question: Does the answer agree with the reference answer?
+    "yes": every fact it shares with the reference has the same value. Other wording, extra detail or missing detail do not matter here.
+    "no": a number, date, name, condition or yes/no conclusion differs from the reference, or the answer says nothing about what the reference states.
+  completeness:
+    compare_with_reference: true
+    question: Does the answer contain everything the reference answer says?
+    "yes": every fact in the reference also appears in the answer, in any wording.
+    "no": at least one fact in the reference is missing from the answer or has a different value.
+  relevancy:
+    compare_with_reference: false
+    question: Does the answer give the kind of information that was asked for?
+    "yes": it gives that kind of information, even if it is very short, incomplete or wrong. A bare number can be enough.
+    "no": it gives other information than the question asks for, or avoids the question.
