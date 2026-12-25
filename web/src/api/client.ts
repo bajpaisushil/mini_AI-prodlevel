@@ -27,7 +27,11 @@ export class ApiError extends Error {
   }
 }
 
-export const api = createClient<paths>({ baseUrl: window.location.origin });
+/** Every request goes through here, because the online demo (`npm run build:demo`) has no server that could answer. */
+export const send: typeof fetch =
+  import.meta.env.MODE === "demo" ? async (input, init) => (await import("./demo")).replay(input, init) : (input, init) => fetch(input, init);
+
+export const api = createClient<paths>({ baseUrl: window.location.origin, fetch: send });
 
 api.use({
   onRequest({ request }) {

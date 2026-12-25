@@ -6,6 +6,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { api, currentUser, data } from "@/api/client";
 import { useHealth, useJob, useRefreshAfterRuns, useUsers } from "@/api/hooks";
 import { Boundary, Choice } from "@/components/common";
+import { DemoNotice, isDemo } from "@/components/recorded";
 import { Button } from "@/components/ui/button";
 import { PAGES } from "@/pages";
 
@@ -61,9 +62,11 @@ function TopBar({ onUser }: { onUser: (id: string) => void }) {
   return (
     <div className="sticky top-0 z-10 flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b bg-background/95 px-4 py-1.5 backdrop-blur">
       <PageSwitch />
-      <span className="flex items-center gap-2 text-xs text-muted-foreground" title={missing.map((model) => model.problem).join("\n")}>
-        <span className={cn("size-2 rounded-full", colour)} aria-hidden /> {text}
-      </span>
+      {isDemo ? <DemoNotice /> : (
+        <span className="flex items-center gap-2 text-xs text-muted-foreground" title={missing.map((model) => model.problem).join("\n")}>
+          <span className={cn("size-2 rounded-full", colour)} aria-hidden /> {text}
+        </span>
+      )}
       <div className="flex items-center gap-2">
         <RunningJob />
         <UserSwitch onChange={onUser} />

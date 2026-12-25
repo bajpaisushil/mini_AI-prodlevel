@@ -17,7 +17,7 @@ export default function Benchmarks() {
   const job = useJob();
   const start = useStartRun();
   return (
-    <Page title="Inference benchmarks" about="How fast the models are on this computer, and how good. A faster model that answers wrongly is no improvement, so both stand side by side."
+    <Page title="Inference benchmarks" about="How fast the models are on your own hardware, and how good. A faster model that answers wrongly is no improvement, so both stand side by side."
       actions={<Button size="sm" disabled={job.data?.running || start.isPending} onClick={() => start.mutate({ kind: "benchmark" })}><Play /> {job.data?.running ? "Another run is active" : "Measure again"}</Button>}>
       {start.isError && <Problem error={start.error} />}
       <Loaded query={query} empty="Not measured yet. It takes a few minutes, and the computer should have nothing else to do.">

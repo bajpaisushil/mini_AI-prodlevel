@@ -2,10 +2,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FileUp, Send, Square, Trash2 } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { api, ApiError, data, type Schemas, toError, userHeaders } from "@/api/client";
+import { api, ApiError, data, type Schemas, send, toError, userHeaders } from "@/api/client";
 import { useDocuments, useHealth, usePipelines } from "@/api/hooks";
 import { ask } from "@/api/stream";
 import { Choice, Findings, Loaded, Page, Panel, Problem, Tag } from "@/components/common";
+import { isDemo, RecordedQuestions } from "@/components/recorded";
 import { sourceId, Sources } from "@/components/sources";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,7 +28,7 @@ export default function Playground() {
   const pipelines = usePipelines();
   const [question, setQuestion] = useState("");
   const [first, setFirst] = useState("");
-  const [second, setSecond] = useState("none");
+  const [second, setSecond] = useState(isDemo ? "light" : "none");
   const [replies, setReplies] = useState<Reply[]>([]);
   const running = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState(false);
@@ -85,7 +86,8 @@ export default function Playground() {
                 : <Button type="submit" className="ml-auto" disabled={!question.trim() || !chosen}><Send /> Ask</Button>}
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {EXAMPLES.map((example) => (
+              <RecordedQuestions value={question} onChoose={setQuestion} />
+              {!isDemo && EXAMPLES.map((example) => (
                 <Button key={example} type="button" size="xs" variant="secondary" className="font-normal" onClick={() => setQuestion(example)}>{example}</Button>
               ))}
             </div>
@@ -108,7 +110,7 @@ function ReplyView({ reply }: { reply: Reply }) {
   const stats = answer?.stats;
   return (
     <Panel title={reply.pipeline}
-      action={answer && <Link to={`/inspector/${answer.trace_id}`} className="text-xs underline">Inspect every step</Link>}>
+      action={answer?.trace_id && <Link to={`/inspector/${answer.trace_id}`} className="text-xs underline">Inspect every step</Link>}>
       <div className="flex flex-col gap-4">
         {reply.error ? <Problem error={reply.error} /> : (
           <div className="text-sm leading-relaxed whitespace-pre-wrap" aria-live="polite">
@@ -163,7 +165,7 @@ function Documents({ pipeline }: { pipeline: string }) {
       form.set("file", file);
       if (pipeline) form.set("pipeline", pipeline);
       for (const reader of readers.split(",").map((each) => each.trim()).filter(Boolean)) form.append("readers", reader);
-      const response = await fetch("/api/documents", { method: "POST", body: form, headers: userHeaders() });
+      const response = await send("/api/documents", { method: "POST", body: form, headers: userHeaders() });
       if (!response.ok) throw await toError(response);
       return (await response.json()) as Schemas["Uploaded"];
     },

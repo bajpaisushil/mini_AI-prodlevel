@@ -3,8 +3,8 @@
 This document explains how the system is built and why. Each module has its own document with more detail:
 [search and answers](rag.md), [evaluation](evaluation.md), [security and guardrails](security.md),
 [model routing](routing.md), [speed and caching](performance.md),
-[observability and regression tests](observability.md). Everything that was measured is in
-[experiments.md](experiments.md).
+[observability and regression tests](observability.md), [the online demo](online-demo.md). Everything that was measured is
+in [experiments.md](experiments.md).
 
 ## What shaped the design
 
@@ -183,6 +183,7 @@ would grade the old answers again after a change of the code, and pass without h
 | Metrics in plain Python, frameworks as a cross-check | A formula you can read and test beats a number you cannot explain | More code | Never for the simple ones |
 | Test runs in a workspace of their own | Uploading a document must not change last week's results | The sample documents are indexed twice | |
 | Simulated login (`X-Lab-User`) | Access control is real, only the proof of identity is missing | Must not be opened to a network | Before anybody else uses it |
+| An online demo from recorded answers | It costs nothing, and there is no server that could be attacked | Only recorded questions work, and a change of the API needs a new recording | A server with a GPU and real accounts |
 
 ## Trust boundaries
 

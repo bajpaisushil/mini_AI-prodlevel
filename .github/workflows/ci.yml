@@ -42,6 +42,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run build
+      - run: npm run build:demo
       - run: npm test
 
   # The regression gate for the part of the system that needs no GPU: the search, with all golden questions and the real

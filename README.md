@@ -35,7 +35,10 @@ How it all fits together is in [architecture.md](docs/architecture.md).
 
 ## Quickstart
 
-You need a Mac with Apple silicon (macOS 14 or newer) or Linux (on Windows: WSL), with at least 8 GB of memory, and:
+**Only want to look around?** Clone the repository and run `make demo`. It shows the web interface with recorded answers
+and needs nothing but Node.js: no models, no Python. [The same can be put online](docs/online-demo.md).
+
+For the real thing you need a Mac with Apple silicon (macOS 14 or newer) or Linux (on Windows: WSL), with at least 8 GB of memory, and:
 
 - [Ollama](https://ollama.com/download), which runs the models. Tested with version 0.40
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python and all packages

@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { JUDGE } from "@/lib/examples";
 import { label, when } from "@/lib/format";
 
 type Interval = Schemas["Interval"];
@@ -140,10 +141,10 @@ const Field = ({ name, value, onChange, rows = 2 }: { name: string; value: strin
 );
 
 function Try({ criteria }: { criteria: Record<string, Schemas["Criterion"]> }) {
-  const [question, setQuestion] = useState("How many days of annual leave do full-time employees get?");
-  const [reference, setReference] = useState("26 working days per year.");
-  const [first, setFirst] = useState("Full-time employees get 26 working days of annual leave.");
-  const [second, setSecond] = useState("Employees receive a generous amount of leave, usually around 30 days.");
+  const [question, setQuestion] = useState(JUDGE.question);
+  const [reference, setReference] = useState(JUDGE.reference);
+  const [first, setFirst] = useState(JUDGE.first);
+  const [second, setSecond] = useState(JUDGE.second);
   const [criterion, setCriterion] = useState("correctness");
   const decide = useMutation({ mutationFn: () => data(api.POST("/api/judge/decide", { body: { question, answer: first, reference, criterion } })) });
   const prefer = useMutation({ mutationFn: () => data(api.POST("/api/judge/prefer", { body: { question, first, second, reference } })) });

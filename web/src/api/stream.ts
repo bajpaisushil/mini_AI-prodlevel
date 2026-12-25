@@ -1,4 +1,4 @@
-import { type Schemas, toError, userHeaders } from "./client";
+import { type Schemas, send, toError, userHeaders } from "./client";
 
 export type AskEvent =
   | { type: "retrieved"; trace_id: string; sources: Schemas["Hit"][] }
@@ -21,7 +21,7 @@ export function takeEvents(buffer: string): [AskEvent[], string] {
 
 /** Ask a question and yield each event as it arrives. */
 export async function* ask(question: string, pipeline: string, signal: AbortSignal): AsyncGenerator<AskEvent> {
-  const response = await fetch("/api/ask/stream", {
+  const response = await send("/api/ask/stream", {
     method: "POST",
     headers: { "Content-Type": "application/json", ...userHeaders() },
     body: JSON.stringify({ question, pipeline }),

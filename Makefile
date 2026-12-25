@@ -1,4 +1,4 @@
-.PHONY: help install run dev test check gate
+.PHONY: help install run demo dev test check gate
 
 help:            ## Show this list
 	@grep -E '^[a-z]+: *##' $(MAKEFILE_LIST) | sed 's/: *## */|/' | column -t -s '|'
@@ -11,7 +11,10 @@ install:         ## Install everything, build the web interface, download the mo
 run:             ## Start the API and the web interface on http://127.0.0.1:8000
 	uv run lab serve
 
-dev:             ## The same with automatic reload; the interface is then on http://localhost:5173
+demo:            ## Show the web interface with recorded answers on http://127.0.0.1:4173. Needs only Node.js
+	cd web && npm ci && npm run build:demo && npm run preview:demo
+
+dev:             ## Like run, with automatic reload; the interface is then on http://localhost:5173
 	uv run lab serve --reload & cd web && npm run dev
 
 test:            ## Run all tests. They use a scripted model, so Ollama is not needed

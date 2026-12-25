@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { api, data, type Schemas } from "@/api/client";
 import { useDocuments, usePipelines } from "@/api/hooks";
 import { Choice, Empty, Loaded, Outcome, Page, Panel, Problem, Text } from "@/components/common";
+import { RecordedQuestions } from "@/components/recorded";
 import { Sources } from "@/components/sources";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -151,6 +152,7 @@ function Searches() {
         <Choice label="Right" value={right} onChange={setRight} options={names} />
         <Button type="submit" disabled={!question.trim() || search.isPending}>Search</Button>
       </form>
+      <RecordedQuestions value={question} onChoose={setQuestion} />
       {search.isError && <Problem error={search.error} />}
       {search.data && (
         <div className="grid items-start gap-5 lg:grid-cols-2">

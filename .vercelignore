@@ -1,0 +1,5 @@
+# The online demo is only the web interface with recorded answers. Without this file Vercel would also find the API and
+# try to deploy it, but the API needs Ollama and the models.
+/*
+!/vercel.json
+!/web

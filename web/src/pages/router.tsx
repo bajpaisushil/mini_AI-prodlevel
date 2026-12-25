@@ -3,6 +3,7 @@ import { type ReactNode, useState } from "react";
 import { api, data, type Schemas } from "@/api/client";
 import { usePipelines } from "@/api/hooks";
 import { Choice, Empty, Loaded, Page, Panel, Problem, Stat, Stats, Tag } from "@/components/common";
+import { RecordedQuestions } from "@/components/recorded";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -51,6 +52,7 @@ function Explain() {
         <Input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Type a question" aria-label="Question" className="min-w-64 flex-1" />
         {routed.length > 1 && <Choice label="Pipeline" value={pipeline} onChange={setPipeline} options={routed} />}
         <Button type="submit" disabled={!question.trim() || explain.isPending}>Explain</Button>
+        <RecordedQuestions value={question} onChoose={setQuestion} />
       </form>
       {explain.isError && <div className="mt-3"><Problem error={explain.error} /></div>}
       {explain.data && (

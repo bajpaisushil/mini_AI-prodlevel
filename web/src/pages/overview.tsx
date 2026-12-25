@@ -20,7 +20,7 @@ export default function Overview() {
   const recorded = [quality, retrieval, security].some((runs) => runs.data?.some((run) => run.imported));
 
   return (
-    <Page title="Overview" about="A question-answering system that runs entirely on this computer, together with the tools that show how good, how safe and how fast it is.">
+    <Page title="Overview" about="A question-answering system that runs entirely on your own computer, together with the tools that show how good, how safe and how fast it is.">
       {broken.map((model) => (
         <Problem key={model.name} title={`${model.name} is not available`} error={model.problem ?? "Run: lab doctor"} />
       ))}

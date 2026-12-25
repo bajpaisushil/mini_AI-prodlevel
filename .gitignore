@@ -22,6 +22,8 @@ __pycache__/
 # Web interface
 node_modules/
 dist/
+dist-demo/
 *.tsbuildinfo
 
 .DS_Store
+.vercel/
