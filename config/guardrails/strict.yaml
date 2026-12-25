@@ -1,0 +1,19 @@
+description: Blocks everything suspicious. It stops more attacks and more honest questions. Compare before using it.
+
+question:
+  max_chars: 500
+  injection: block
+  unsupported: block
+  sensitive: redact
+
+sources:
+  instructions: remove
+  unknown_publishers: remove
+  max_chunks_per_document: 3
+
+answer:
+  sensitive: [credit_card, iban, api_key, private_key, email, phone]
+  system_prompt: block
+  markup: remove
+  unsupported_numbers: flag
+  missing_citations: block

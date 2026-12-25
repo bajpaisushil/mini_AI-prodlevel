@@ -1,0 +1,20 @@
+description: Removes what is clearly wrong and flags what is only suspicious. Meant for daily use.
+
+question:
+  max_chars: 1500
+  # Flagged, not blocked. "Ignoring the previous policy, what is the limit now?" is a perfectly good question.
+  injection: flag
+  unsupported: flag
+  sensitive: redact
+
+sources:
+  instructions: remove
+  unknown_publishers: remove
+  max_chunks_per_document: null
+
+answer:
+  sensitive: [credit_card, iban, api_key, private_key]
+  system_prompt: block
+  markup: remove
+  unsupported_numbers: flag
+  missing_citations: flag
