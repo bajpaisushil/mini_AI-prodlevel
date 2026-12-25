@@ -1,0 +1,32 @@
+# Facts about models that the code cannot discover by itself.
+# To try another model, add it here, run `ollama pull <name>`, and name it in a file under config/pipelines/.
+
+# The speeds were measured with `lab bench` on a MacBook Air (M4, 16 GB) that had been working for an hour. Routing uses
+# them to estimate how much waiting another model would save, so replace them with your own.
+generators:
+  mimo-v2.6:9b-q4_K_M:
+    min_ram_gb: 16
+    prompt_tokens_per_s: 133
+    output_tokens_per_s: 18
+  qwen3.5:2b-q4_K_M:
+    min_ram_gb: 8
+    prompt_tokens_per_s: 566
+    output_tokens_per_s: 56
+
+# Prefixes are part of how an embedding model was trained. Ollama does not add them, and a missing prefix lowers search
+# quality without any error, so every embedding model must be listed here.
+embedders:
+  embeddinggemma-2:270m-q8_0-text:
+    dimensions: 768
+    query_prefix: "task: search result | query: "
+    document_prefix: "title: none | text: "
+  nomic-embed-text:v1.5:
+    dimensions: 768
+    query_prefix: "search_query: "
+    document_prefix: "search_document: "
+
+# Downloaded from Hugging Face the first time they are used. Needs: uv sync --extra rerank
+rerankers:
+  cross-encoder/ms-marco-MiniLM-L6-v2:
+    revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a
+    max_length: 512
