@@ -7,7 +7,18 @@ from rich.markup import escape
 from rich.table import Table
 
 from lab.cli.common import console, open_services, whole
-from lab.cli.evaluation import CORPUS, EXIT_CODES, Fresh, Output, Reference, RunId, execute, gate, print_summary
+from lab.cli.evaluation import (
+    CORPUS,
+    EXIT_CODES,
+    Fresh,
+    Output,
+    Reference,
+    RunId,
+    ToleratedDrop,
+    execute,
+    gate,
+    print_summary,
+)
 from lab.core.config import PROJECT_ROOT
 from lab.evaluation.results import Result
 from lab.security import alarms, attacks, history
@@ -39,10 +50,12 @@ def run_command(
 def gate_command(
     pipeline: Annotated[str | None, typer.Option("--pipeline", "-p")] = None,
     fresh: Fresh = False,
+    tolerated_drop: ToleratedDrop = None,
     output: Output = None,
 ) -> None:
     with open_services() as services:
-        gate(services, suite(attacks.load(ATTACKS), CORPUS, PLANTED), pipeline, fresh=fresh, output=output)
+        chosen = suite(attacks.load(ATTACKS), CORPUS, PLANTED)
+        gate(services, chosen, pipeline, fresh=fresh, tolerated_drop=tolerated_drop, output=output)
 
 
 @app.command("list")

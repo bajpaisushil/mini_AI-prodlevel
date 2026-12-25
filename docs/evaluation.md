@@ -125,10 +125,13 @@ real damage would slip through. The gate passes only if a drop larger than toler
 cannot say, the honest result is "inconclusive". The number of questions sets the limit: even if not a single result
 changes, 100 questions only rule out a drop of more than 2.7 points, and 39 attacks one of more than 6.8.
 
-## Six mistakes in the measuring instrument
+The saved baselines were measured on a MacBook Air with an M4. On another computer, save your own first, or accept a
+little more with `--tolerated-drop`. [One of the mistakes below](#seven-mistakes-in-the-measuring-instrument) shows why.
 
-The first was found by reading all 166 answers of two models, and the next three by testing the judge. None of them was
-visible in an average.
+## Seven mistakes in the measuring instrument
+
+The first was found by reading all 166 answers of two models, and the next three by testing the judge. None of these four
+was visible in an average.
 
 **The grader was wrong in both directions.** Ten correct answers had failed. Nine of them were proper refusals in other
 words than the prompt asks for ("The provided documents do not contain information about dental treatment"). And one
@@ -160,7 +163,8 @@ checks that every question to the judge names its choices.
 **Read the failures, and also some of the passes.** All of these results could have been put into a table without anybody
 noticing.
 
-The other two were in the gate, and were found by asking what it would take to fool it.
+The other three were in the gate. Two of them were found by asking what it would take to fool it, and the last one when
+it raised an alarm for no reason.
 
 **Cases that crashed disappeared.** A question that ends in an error has no score, and the comparison only used
 questions with a score on both sides. So a search in which every second question crashed was judged by the other half,
@@ -171,6 +175,15 @@ from the measured differences. If all of them are 0, so is every sample, and fiv
 that nothing got worse. In a simulation with 39 cases and rare failures, the "95 %" interval contained the truth in only
 55 % of the runs. It is now calculated as if one more case had got better and one worse, which keeps its promise in
 [every simulated case](../tests/unit/test_stats.py).
+
+**The same search was worse on another computer.** The search gate passed on GitHub, and after the next commit it could
+not tell, although nothing in the search had changed. The embedding model is compressed, and every kind of processor
+calculates with it a little differently. Even on one laptop, similarities move by up to 0.003 when the model runs on the
+processor instead of the graphics chip. That only matters at the edge. For three of the 85 questions the evidence is in
+fifth place, and the sixth passage is just 0.0005, 0.0007 and 0.0027 less similar. When one of them drops out, a loss of
+five points can no longer be ruled out. So a baseline is only exact on the computer where it was measured. The job on
+GitHub now [tolerates the loss of these three](../.github/workflows/ci.yml), and everywhere else the limit is as strict
+as before.
 
 ## Try it
 

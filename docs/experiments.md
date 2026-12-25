@@ -98,8 +98,10 @@ documents, or with part numbers, names and abbreviations, the result may be anot
 The cross-encoder has the best order of all, but the differences are smaller than the uncertainty.
 It adds 0.2 seconds to every question. A semantic search takes 0.02 seconds, and a keyword search 0.002.
 
-The CI job of this project repeats the first row on Linux and without a GPU. There, too, everything is found for 85 of
-85 questions. Another processor rounds differently, which moved one passage to another place (Recall@1 0.824).
+The first row is not carved in stone. The model runs on the graphics chip here. On the processor of the same laptop, the
+similarities change by up to 0.003, and one question loses its evidence: 84 of 85. Two more are just as close to the
+edge. The CI job of this project repeats the first row on yet another processor, so it has to
+[tolerate that](evaluation.md#seven-mistakes-in-the-measuring-instrument).
 
 ### Embedding models
 
@@ -248,7 +250,7 @@ year, and 30 days from the age of 50", where the second half is invented.
 | Chose the answer shown first | 51 % (41 to 61 %) |
 
 So this judge has no favourite position. The first try of this test looked very different: [all 44 pairs were
-"equal"](evaluation.md#six-mistakes-in-the-measuring-instrument). That was a mistake in the question.
+"equal"](evaluation.md#seven-mistakes-in-the-measuring-instrument). That was a mistake in the question.
 
 ## What the judge says about the answers
 

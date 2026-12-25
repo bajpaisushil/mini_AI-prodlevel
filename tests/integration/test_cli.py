@@ -107,6 +107,8 @@ def test_the_gate_passes_an_unchanged_search_and_stops_a_worse_one(lab, services
     code, output = lab("eval", "gate", "--retrieval-only", "-p", "worse")
     assert code == 3 and "REGRESSION" in output and "retrieval.top_k: 5 -> 1" in output
     assert "note: the baseline comes from the pipeline 'baseline'" in output
+    code, output = lab("eval", "gate", "--retrieval-only", "-p", "worse", "--tolerated-drop", "0.9")
+    assert code == 0 and "a drop of more than 90% is ruled out" in output
     code, output = lab("eval", "compare", "baseline", "worse")
     assert code == 0 and "retrieval.top_k: 5 -> 1" in output, "both have only searches, so these are compared"
 

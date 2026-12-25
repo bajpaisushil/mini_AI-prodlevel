@@ -32,6 +32,12 @@ RetrievalOnly = Annotated[bool, typer.Option(help="Grade only the search. Takes 
 Fresh = Annotated[bool, typer.Option(help="Ask the model again even if an identical run already has the answer.")]
 RunId = Annotated[str | None, typer.Option(hidden=True, help="Used by the API, which needs to know the id beforehand.")]
 Output = Annotated[Path | None, typer.Option("--output", "-o", help="Also write a Markdown report.")]
+ToleratedDrop = Annotated[
+    float | None,
+    typer.Option(
+        min=0, max=1, help="Instead of the one in config/gate.yaml, say for a baseline from another computer."
+    ),
+]
 Reference = Annotated[str, typer.Argument(help="A run id, or a pipeline name for its latest finished run.")]
 OfKind = Annotated[Kind, typer.Option("--kind", help="Which runs to look at, if you give a pipeline name.")]
 
@@ -197,14 +203,23 @@ def gate_command(
     fresh: Fresh = False,
     dataset: Dataset = GOLDEN,
     corpus: Corpus = CORPUS,
+    tolerated_drop: ToleratedDrop = None,
     output: Output = None,
 ) -> None:
     with open_services() as services:
         suite = quality.suite(datasets.load(dataset), corpus, retrieval_only=retrieval_only)
-        gate(services, suite, pipeline, fresh=fresh, output=output)
+        gate(services, suite, pipeline, fresh=fresh, tolerated_drop=tolerated_drop, output=output)
 
 
-def gate(services: Services, suite: runner.Suite, pipeline: str | None, *, fresh: bool, output: Path | None) -> None:
+def gate(
+    services: Services,
+    suite: runner.Suite,
+    pipeline: str | None,
+    *,
+    fresh: bool,
+    tolerated_drop: float | None,
+    output: Path | None,
+) -> None:
     """Run a suite, compare it with its baseline, and end the program with the exit code that belongs to the result."""
     baseline = Snapshot.read(BASELINES / f"{suite.kind}.json")
     if baseline.run.dataset_version != suite.version:
@@ -219,7 +234,7 @@ def gate(services: Services, suite: runner.Suite, pipeline: str | None, *, fresh
         console.print(f"[yellow]note: the baseline comes from the pipeline {baseline.run.pipeline!r}[/]")
     run = execute(services, suite, name, fresh=fresh)
     comparison = compare(baseline, Snapshot.load(services, run))
-    verdict = decide(comparison, services.files.load(Gate, ".", "gate"))
+    verdict = decide(comparison, services.files.load(Gate, ".", "gate"), tolerated_drop)
     _print_comparison(comparison)
     if output:
         _emit(comparison_report(comparison, verdict), output)

@@ -151,7 +151,10 @@ def _notes(before: Snapshot, after: Snapshot, common: int) -> list[str]:
     if not same_documents:
         notes.append("the documents or the groups of the users changed between the two runs")
     if before.run.details.get("machine") != after.run.details.get("machine"):
-        notes.append("the runs come from different machines or Python versions, so do not compare their speed")
+        notes.append(
+            "the runs come from different machines or Python versions, so do not compare their speed, and expect that "
+            "passages which are almost equally similar to a question have changed places"
+        )
     if not _differences(before.run, after.run):
         if before.run.config_id != after.run.config_id:
             notes.append("the configurations differ in something that the runs did not record")
@@ -213,8 +216,8 @@ class Verdict(Value):
     reason: str
 
 
-def decide(comparison: Comparison, gate: Gate) -> Verdict:
-    """Pass only if a drop larger than tolerated can be ruled out.
+def decide(comparison: Comparison, gate: Gate, tolerated_drop: float | None = None) -> Verdict:
+    """Pass only if a drop larger than tolerated can be ruled out. `tolerated_drop` replaces the one of the gate.
 
     "No significant difference" is not enough. With few test cases almost nothing is significant, so that rule would
     let real damage through. When the interval is too wide to tell, the honest result is "inconclusive".
@@ -228,18 +231,19 @@ def decide(comparison: Comparison, gate: Gate) -> Verdict:
     change = next((change for change in comparison.changes if change.metric == rule.metric), None)
     if change is None:
         raise InvalidRequest(f"the runs do not contain the metric {rule.metric!r}")
+    tolerated = rule.tolerated_drop if tolerated_drop is None else tolerated_drop
 
     moved = f"{rule.metric} went from {change.before:.1%} to {change.after:.1%}"
     low, high = change.difference.low, change.difference.high
     if change.after < rule.minimum:
         return Verdict(outcome="regression", reason=f"{moved}, below the minimum of {rule.minimum:.0%}")
-    if high < 0 and change.difference.value < -rule.tolerated_drop:
+    if high < 0 and change.difference.value < -tolerated:
         return Verdict(outcome="regression", reason=f"{moved}, and the drop is larger than chance explains")
     if change.lost:
         lost = f"{change.lost} cases with a result before have none now, because they ended in an error"
         return Verdict(outcome="inconclusive", reason=f"{moved}, but {lost}")
-    if low >= -rule.tolerated_drop:
-        return Verdict(outcome="pass", reason=f"{moved}; a drop of more than {rule.tolerated_drop:.0%} is ruled out")
+    if low >= -tolerated:
+        return Verdict(outcome="pass", reason=f"{moved}; a drop of more than {tolerated:.0%} is ruled out")
     return Verdict(
         outcome="inconclusive",
         reason=f"{moved}; the true change could be anywhere from {low:+.1%} to {high:+.1%}, so check the changed cases",

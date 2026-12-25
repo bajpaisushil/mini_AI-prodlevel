@@ -158,7 +158,7 @@ Some of it is not what one would expect before measuring:
 - **No similarity threshold makes a semantic cache safe.** "Notice period during probation" and "after probation" are
   99 % similar.
 - **The measuring instrument was wrong again and again**, always with plausible numbers.
-  [Six of the mistakes, and how they were noticed](docs/evaluation.md#six-mistakes-in-the-measuring-instrument)
+  [Seven of the mistakes, and how they were noticed](docs/evaluation.md#seven-mistakes-in-the-measuring-instrument)
 
 ## The web interface
 

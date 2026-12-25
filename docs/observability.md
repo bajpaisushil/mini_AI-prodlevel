@@ -106,7 +106,8 @@ notices when the right passages are no longer found. It does not notice everythi
 characters instead of 1,000, the gate passes too, because the search is just as good. And a filter that shows too much
 does not lower the recall, so permissions need tests of their own.
 [The CI of this project](../.github/workflows/ci.yml) runs the gate for every pull request and every push to `main`, and
-shows the comparison in its summary.
+shows the comparison in its summary. Its processor is not the one that measured the baseline, so it
+[tolerates a little more](evaluation.md#seven-mistakes-in-the-measuring-instrument).
 
 ## Try it
 
