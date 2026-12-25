@@ -1,0 +1,17 @@
+description: The baseline with an older embedding model. Build its index with `lab index` before asking questions.
+
+index:
+  embedding_model: nomic-embed-text:v1.5
+  chunking: {max_chars: 1000, overlap_chars: 150}
+
+retrieval:
+  mode: dense
+  top_k: 5
+
+generation:
+  model: mimo-v2.6:9b-q4_K_M
+  prompt: rag_answer.v1
+  temperature: 0
+  num_ctx: 8192
+  max_output_tokens: 512
+  max_context_chars: 9000

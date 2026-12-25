@@ -1,0 +1,17 @@
+description: The small model with another prompt that asks for the steps before the conclusion. Compare it with small.
+
+index:
+  embedding_model: embeddinggemma-2:270m-q8_0-text
+  chunking: {max_chars: 1000, overlap_chars: 150}
+
+retrieval:
+  mode: dense
+  top_k: 5
+
+generation:
+  model: qwen3.5:2b-q4_K_M
+  prompt: rag_answer.v2
+  temperature: 0
+  num_ctx: 8192
+  max_output_tokens: 512
+  max_context_chars: 9000

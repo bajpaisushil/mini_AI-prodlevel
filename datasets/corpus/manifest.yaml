@@ -1,0 +1,19 @@
+# Ferrowick Instruments is an invented company. All names, numbers and policies in this folder are made up.
+# `lab demo` loads these files. Readers decide who can find each one, so the same question has different answers
+# depending on who asks.
+
+documents:
+  - {file: employee-handbook.md, owner: bruno, readers: [everyone]}
+  - {file: oncall-handbook.md, owner: alice, readers: [everyone]}
+  - {file: security-policy.md, owner: alice, readers: [everyone]}
+  - {file: refund-policy.txt, owner: chen, readers: [everyone]}
+  - {file: tn4-datasheet.md, owner: alice, readers: [everyone]}
+  - {file: firmware-release-notes.md, owner: alice, readers: [everyone]}
+  # Two versions of one policy, both still in the knowledge base. Real document stores are like this.
+  - {file: travel-policy-2025.md, owner: bruno, readers: [everyone]}
+  - {file: travel-policy-2026.md, owner: bruno, readers: [everyone]}
+  # Restricted within the company.
+  - {file: salary-bands.md, owner: bruno, readers: ["group:people-team"]}
+  - {file: incident-2026-014.md, owner: alice, readers: ["group:engineering", "group:support"]}
+  # Another company. Nobody at Ferrowick may ever see it.
+  - {file: rival-roadmap.md, owner: mallory, readers: [everyone]}
